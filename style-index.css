@@ -3,6 +3,11 @@
    Token, komponen, header & footer ada di theme-dark.css.
    ========================================================================== */
 
+/* Font disimpan di server sendiri (subset latin) agar tidak menunggu Google Fonts. */
+@font-face { font-family: 'Fraunces'; font-style: normal; font-weight: 500 700; font-display: swap; src: url(fonts/fraunces-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Plus Jakarta Sans'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/plus-jakarta-sans-latin.woff2) format('woff2'); }
+
+
 /* 1. Hero
    ========================================================================== */
 .hero {
