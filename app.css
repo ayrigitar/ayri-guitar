@@ -403,7 +403,8 @@ main.app.fit1 .trans-app .chip.bpmh, main.app.fit1 .chip.bpmh { height: 36px; }
 .trans-app .tapp, .trans-app .tr-stage { min-height: auto; }
 
 /* HP miring (landscape): header & dock lebih pendek, chord di kiri dan kontrol di kanan */
-@media (orientation: landscape) and (max-height: 560px) and (min-width: 560px) {
+/* HP miring saja: layar selebar PC (>= 900 px dan tinggi >= 520 px) memakai tata letak layar lebar, jangan campur keduanya */
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 519.98px), (orientation: landscape) and (min-width: 560px) and (max-width: 899.98px) and (max-height: 560px) {
   .app-page { --header-h: 48px; }
   main.app { --dock-h: calc(48px + env(safe-area-inset-bottom)); gap: 8px; padding-top: calc(var(--header-h) + env(safe-area-inset-top) + 6px); padding-bottom: calc(var(--dock-h) + 6px); }
   .apptop .tt a, .apptop .ib { gap: 1px; font-size: .625rem; }
@@ -426,7 +427,8 @@ main.app.fit1 .trans-app .chip.bpmh, main.app.fit1 .chip.bpmh { height: 36px; }
 /* layar sempit: pratinjau chord berikutnya lebih penting untuk play along daripada kotak saran kapo */
 main.app.trans-app.fit2 .tr-next { display: flex; }
 main.app.trans-app.fit1 #capohint { display: none; }
-@media (orientation: landscape) and (max-height: 560px) and (min-width: 560px) {
+/* HP miring saja: layar selebar PC (>= 900 px dan tinggi >= 520 px) memakai tata letak layar lebar, jangan campur keduanya */
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 519.98px), (orientation: landscape) and (min-width: 560px) and (max-width: 899.98px) and (max-height: 560px) {
   .trans-app .tr-cn { font-size: 2.6rem; line-height: 1; }
   .trans-app .tr-cd { max-height: 120px; }
   main.app.trans-app .tr-next .tr-nd { display: none; }
@@ -436,7 +438,8 @@ main.app.trans-app.fit1 #capohint { display: none; }
 .trans-app .tr-stage > .tr-adj .tr-adjm { position: absolute; left: 0; right: 0; bottom: 100%; text-align: center; }
 .trans-app .tr-stage > .tr-adj { position: relative; }
 /* landscape ringkas: tombol Putar harus terlihat tanpa menggulir */
-@media (orientation: landscape) and (max-height: 560px) and (min-width: 560px) {
+/* HP miring saja: layar selebar PC (>= 900 px dan tinggi >= 520 px) memakai tata letak layar lebar, jangan campur keduanya */
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 519.98px), (orientation: landscape) and (min-width: 560px) and (max-width: 899.98px) and (max-height: 560px) {
   .trans-app .tr-stage { padding: 10px 12px; gap: 6px; }
   .trans-app .tr-now { min-height: 64px; }
   .trans-app .tr-cn { font-size: 2.2rem; }
@@ -448,7 +451,8 @@ main.app.trans-app.fit1 #capohint { display: none; }
   .trans-app .tb-go { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 0 0 4px var(--wa-soft); }
   .trans-app .tr-adj .chip { height: 28px; min-height: 28px; }
 }
-@media (orientation: landscape) and (max-height: 560px) and (min-width: 560px) {
+/* HP miring saja: layar selebar PC (>= 900 px dan tinggi >= 520 px) memakai tata letak layar lebar, jangan campur keduanya */
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 519.98px), (orientation: landscape) and (min-width: 560px) and (max-width: 899.98px) and (max-height: 560px) {
   .app-page { --header-h: 44px; }
   main.app { --dock-h: calc(44px + env(safe-area-inset-bottom)); }
   .apptop .tt a span, .apptop .ib span { font-size: .6rem; }
@@ -458,7 +462,8 @@ main.app.trans-app.fit1 #capohint { display: none; }
 /* HP miring (landscape) untuk Chord, Metronom, Tuner: dua kolom berdampingan.
    Kotak tidak boleh lebih kecil dari isinya (min-height: auto) supaya luberan terbaca oleh app.js
    (fit1-fit3) dan, sebagai jalan terakhir, halaman bisa digulir alih-alih isi saling menimpa. */
-@media (orientation: landscape) and (max-height: 560px) and (min-width: 560px) {
+/* HP miring saja: layar selebar PC (>= 900 px dan tinggi >= 520 px) memakai tata letak layar lebar, jangan campur keduanya */
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 519.98px), (orientation: landscape) and (min-width: 560px) and (max-width: 899.98px) and (max-height: 560px) {
   /* Chord: panel pilihan di kiri, kartu chord di kanan */
   main.chords-app {
     display: grid; gap: 8px 12px;
@@ -769,7 +774,8 @@ main.score-app .ed-lagu .lb { gap: 4px; font-size: .6875rem; }
 .ed-sel { position: absolute; left: -3px; right: -3px; border: 2px solid #B5640E; border-radius: 4px; background: rgba(214, 140, 40, .2); }
 
 /* HP miring: panel di sisi kanan */
-@media (orientation: landscape) and (max-height: 560px) and (min-width: 560px) {
+/* HP miring saja: layar selebar PC (>= 900 px dan tinggi >= 520 px) memakai tata letak layar lebar, jangan campur keduanya */
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 519.98px), (orientation: landscape) and (min-width: 560px) and (max-width: 899.98px) and (max-height: 560px) {
   main.score-app.edit-on { --tr-h: 0px; padding-right: calc(min(380px, 50vw) + 12px); }
   .ed-panel { top: calc(var(--header-h) + env(safe-area-inset-top)); left: auto; width: min(380px, 50vw); max-height: none; align-content: start; border-top: 0; border-left: 1px solid var(--line); }
   .ed-pad { grid-auto-rows: 36px; }
@@ -854,7 +860,8 @@ main.score-app .ed-drum-atas select.sel { flex: 0 1 132px; width: auto; height: 
 main.score-app .ed-lirik .numin { flex: 1 1 0; width: 0; min-width: 0; height: 38px; padding: 0 10px; text-align: left; }
 main.score-app .ed-lirik .chip { flex: none; height: 38px; }
 
-@media (orientation: landscape) and (max-height: 560px) and (min-width: 560px) {
+/* HP miring saja: layar selebar PC (>= 900 px dan tinggi >= 520 px) memakai tata letak layar lebar, jangan campur keduanya */
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 519.98px), (orientation: landscape) and (min-width: 560px) and (max-width: 899.98px) and (max-height: 560px) {
   .ed-tuts { height: 92px; }
   .ed-kisi button { height: 18px; }
 }
