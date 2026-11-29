@@ -154,17 +154,19 @@
         <div class="lv-wrap" id="livewrap" hidden><button type="button" class="chip" id="livebtn">Transkrip dari video YouTube (PC)</button></div>
         <section class="t-card lv" id="livep" hidden aria-labelledby="lvh2">
             <div class="lv-top"><h2 id="lvh2">Transkrip dari video YouTube</h2><button type="button" class="chip" id="lvx">Tutup</button></div>
-            <p class="hint">Tempel tautan YouTube, lalu tekan <b>Analisis video</b>. Di dialog browser pilih <b>tab ini</b> dan centang <b>Bagikan audio tab</b>. Video lalu diputar otomatis <b>sekali dari awal</b> di jendela kecil sementara chord dianalisis (jangan dijeda atau di-mute; suara speaker boleh dikecilkan). Setelah selesai, tampilan transkrip lengkap terbuka dan video itu menjadi pemutarnya. Hasilnya tersimpan di browser ini, jadi tautan yang sama lain kali langsung terbuka.</p>
-            <div class="pg-row"><input id="lvurl" class="srch" type="url" inputmode="url" autocomplete="off" style="flex:1;min-width:0" placeholder="Tempel tautan YouTube" aria-label="Tautan video YouTube"><button type="button" class="t-btn" id="lvmulai" style="min-height:46px;font-size:1rem">Analisis video</button><button type="button" class="chip" id="lvulang" hidden>Analisis ulang</button></div>
+            <p class="hint lv-intro">Tempel tautan YouTube, lalu tekan <b>Analisis video</b>. Di dialog browser pilih <b>tab ini</b> dan centang <b>Bagikan audio tab</b>. Video diputar otomatis sekali dari awal di jendela kecil, dan tampilan transkrip langsung terbuka: chord terisi sambil video berjalan, lalu dirapikan setelah selesai. Hasilnya tersimpan di browser ini, jadi tautan yang sama lain kali langsung terbuka.</p>
+            <div class="pg-row lv-in"><input id="lvurl" class="srch" type="url" inputmode="url" autocomplete="off" style="flex:1;min-width:0" placeholder="Tempel tautan YouTube" aria-label="Tautan video YouTube"><button type="button" class="t-btn" id="lvmulai" style="min-height:46px;font-size:1rem">Analisis video</button><button type="button" class="chip" id="lvulang" hidden>Analisis ulang</button></div>
+            <fieldset class="lv-laju"><legend class="sr-only">Kecepatan analisis</legend>
+                <label><input type="radio" name="lvlaju" value="1" checked> <b>Normal</b>: sambil ikut main, paling akurat</label>
+                <label><input type="radio" name="lvlaju" value="2"> <b>Cepat 2&times;</b>: selesai dalam separuh waktu lagu, sedikit kurang akurat</label>
+            </fieldset>
             <div id="lvlive" hidden>
-                <div class="lv-now"><div class="tr-cn" id="lvn">&ndash;</div><div class="hint" id="lvs"></div></div>
-                <div class="lv-h" id="lvh" aria-label="Chord terakhir"></div>
                 <div class="pg-row"><span class="lv-t" id="lvt">0:00</span><progress id="lvbar" class="lv-bar" max="100" value="0" aria-label="Kemajuan analisis"></progress></div>
                 <div class="pg-row"><button type="button" class="chip" id="lvstop">Hentikan dan pakai yang sudah terekam</button><button type="button" class="chip" id="lvbatal">Batal</button></div>
                 <p class="hint" id="lvstat" role="status"></p>
             </div>
             <p class="hint" id="lvm" role="status"></p>
-            <p class="hint">Untuk latihan pribadi. Suara dianalisis di perangkat Anda, hanya ada di memori selama analisis lalu dibuang, dan tidak diunggah; yang tersimpan di browser hanya daftar chord. Patuhi aturan YouTube dan hak cipta lagunya.</p>
+            <p class="hint lv-catat">Untuk latihan pribadi. Suara dianalisis di perangkat Anda, hanya ada di memori selama analisis lalu dibuang, dan tidak diunggah; yang tersimpan di browser hanya daftar chord. Patuhi aturan YouTube dan hak cipta lagunya. Boleh pindah ke tab lain selama analisis; judul tab ini berubah saat chord siap.</p>
         </section>
         <div class="prgb" id="prog" hidden><div class="prgt"><div id="bar"></div></div><span id="ptxt"></span></div>
         <div class="tapp" id="app" hidden>
@@ -266,7 +268,7 @@
         <p class="t-help">Tekan <b>&#9998; Edit chord</b> di bawah chord besar. Untuk chord yang sedang tampil Anda bisa <b>Ganti</b> (pilih nada dan jenis lain), <b>Tambah</b> chord baru mulai dari posisi lagu sekarang, atau <b>Hapus</b> (waktunya digabung ke chord sebelumnya). Tip: jeda lagu tepat di tempat chord seharusnya berganti, lalu pakai Tambah.</p>
         <p class="t-help">Semua edit <b>tersimpan otomatis</b> untuk lagu itu di browser ini, dan dipakai lagi saat lagu yang sama dibuka. Salah edit? Tekan <b>&#8630;</b> (urungkan) atau <b>&#8631;</b> (ulangi), atau Ctrl+Z / Ctrl+Y. <b>Kembalikan semua ke awal</b> (di panel Edit chord dan di daftar chord) menghapus semua edit lagu itu, dengan peringatan dulu.</p>
         <h2>Transkrip dari video YouTube (PC)</h2>
-        <p class="t-help">Di Chrome atau Edge di komputer, tekan <b>Transkrip dari video YouTube</b>, tempel tautan, lalu <b>Analisis video</b>. Di dialog browser pilih <b>tab ini</b> dan centang <b>Bagikan audio tab</b> (pilihan Layar atau Jendela tidak membawa suara). Video diputar otomatis sekali dari awal di jendela kecil yang bisa digeser dan diubah ukurannya, sementara chord dianalisis; lamanya sama dengan lagunya, ditambah satu atau dua menit untuk merapikan hasil. Jangan dijeda, digeser, atau di-mute; suara speaker boleh dikecilkan. Iklan di depan video biasanya otomatis dipotong, tapi hasil bisa bergeser bila ada iklan di tengah.</p>
+        <p class="t-help">Di Chrome atau Edge di komputer, tekan <b>Transkrip dari video YouTube</b>, tempel tautan, lalu <b>Analisis video</b>. Di dialog browser pilih <b>tab ini</b> dan centang <b>Bagikan audio tab</b> (pilihan Layar atau Jendela tidak membawa suara). Video diputar otomatis sekali dari awal di jendela kecil yang bisa digeser dan diubah ukurannya, dan tampilan transkrip langsung terbuka: chord terisi sambil video berjalan (tertinggal 3&ndash;5 detik), jadi putaran pertama bisa langsung dipakai ikut main. Setelah video selesai, chord dirapikan otomatis dalam sekitar satu menit. Pilihan <b>Cepat 2&times;</b> memutar video dua kali lebih cepat sehingga selesai dalam separuh waktu lagu; hasilnya sedikit kurang akurat (pada uji kami sekitar 90% dibanding hampir 100%). Boleh pindah ke tab lain selama analisis: judul tab berubah, dan bila diizinkan muncul notifikasi, saat chord siap. Jangan dijeda, digeser, atau di-mute; suara speaker boleh dikecilkan. Iklan di depan video biasanya otomatis dipotong, tapi hasil bisa bergeser bila ada iklan di tengah.</p>
         <p class="t-help">Setelah selesai, tampilannya sama dengan transkrip dari file: chord besar, garis waktu, bentuk jari, loop A&ndash;B, kecepatan, kapo, dan edit. Videonya menjadi pemutar (tombol putar, jeda, dan geser di halaman ini mengendalikan video). Pilihan kecepatan memakai kecepatan terdekat yang disediakan YouTube. Hasil chord tersimpan di browser ini sehingga tautan yang sama langsung terbuka; tombol <b>Analisis ulang</b> mengulang dari awal.</p>
         <p class="t-help">Suara tidak diputar ulang, tidak diunggah, dan tidak ditulis ke berkas; hanya ada di memori selama analisis lalu dibuang. Fitur ini untuk latihan pribadi, jadi patuhi aturan YouTube dan hak cipta lagunya. Video yang melarang ditanam di halaman lain tidak bisa dipakai (pakai file audionya). Tidak tersedia di HP: browser HP tidak mengizinkan halaman mengambil suara tab.</p>
         <h2>Klik sebelum mulai dan tempo</h2>
@@ -420,17 +422,20 @@
     }
     /* analisis dari suara yang sudah berupa angka (hasil decode file, atau rekaman tab di transkrip-yt.js) */
     async function analyzeBuf(chl, sampleRate, length, duration, opts) {
+        var laju = opts && opts.laju === 2 ? 2 : 1; /* rekaman video yang diputar 2x (transkrip-yt.js): lihat catatan di bawah */
         /* chord dikenali jaringan saraf (transkrip-ai/) di Worker, bersamaan dengan analisis lama (ketukan, kunci, chart) */
         var nnF = 0, nnLive = false, nn = window.TranskripAI ? TranskripAI.chords(chl, sampleRate, function (f) { nnF = f; if (nnLive) progress(nnF, 'Mengenali chord (AI)'); }) : null;
         if (nn) { progBase = 0; progSpan = 0.3; }
         var res;
-        try { res = await analyzePCM(chl, sampleRate, length, duration, opts); }
+        try { res = await analyzePCM(chl, sampleRate / laju, length, duration, opts); }
         finally { progBase = 0; progSpan = 1; }
         if (nn) {
             progBase = 0.3; progSpan = 0.7; nnLive = true; progress(nnF, 'Mengenali chord (AI)');
             try {
                 var ns = await nn;
-                if (ns && ns.length) res.nn = ns.map(function (g) { return { r: g.r, ti: tIdx(g.k), t0: g.t0, t1: g.t1 }; });
+                /* pada laju 2, analisis lama memakai laju sampel / 2: nada turun tepat satu oktaf sehingga kelas nada tetap sama dan waktunya
+                   langsung waktu video; jaringan saraf peka oktaf, jadi diberi suara apa adanya dan waktunya dikali laju */
+                if (ns && ns.length) res.nn = ns.map(function (g) { return { r: g.r, ti: tIdx(g.k), t0: g.t0 * laju, t1: g.t1 * laju }; });
             } finally { progBase = 0; progSpan = 1; }
         }
         return res;
@@ -1168,9 +1173,9 @@
         tampilApp();
     }
     /* sumber lain (video YouTube di transkrip-yt.js): hasil analisis dari suara di memori, atau hasil tersimpan */
-    async function bukaPCM(pcm, sr, judul, durasi) {
+    async function bukaPCM(pcm, sr, judul, durasi, laju) {
         fname = judul; $('app').hidden = true; ana = null; akey = null; tempo = 0; chartOn = false; pending = null; $('chq').value = judul;
-        ana = await analyzeBuf([pcm], sr, pcm.length, durasi);
+        ana = await analyzeBuf([pcm], sr, pcm.length, durasi, { laju: laju });
         try { chartText = localStorage.getItem(chartKey()) || ''; } catch (e) { chartText = ''; } chartOn = !!chartText; $('chart').value = chartText; $('chmsg').textContent = ''; rebuild();
         if (ana.bt && ana.bt.conf >= BEAT_CONF) { tempo = Math.round(ana.bt.bpm); st.bpm = Math.max(40, Math.min(220, tempo)); save(); }
         dur = durasi; tampilApp();
@@ -1186,7 +1191,10 @@
     var AT = window.AyriTranskrip;
     AT.pakaiPemutar = function (b) { au.pasang(b); }; AT.lepasPemutar = function () { au.lepas(); };
     AT.bukaPCM = bukaPCM; AT.bukaTersimpan = bukaTersimpan; AT.hasil = hasilKini;
-    AT.analisisBerjalan = function (p, t) { progress(p, t); };
+    /* tampilan transkrip dibuka sejak video mulai dianalisis; chord terisi sedikit demi sedikit */
+    AT.mulaiLive = function (judul, durasi) { fname = judul; ana = null; akey = null; tempo = 0; chartOn = false; pending = null; segs = []; dur = durasi; $('chq').value = judul; tampilApp(); };
+    AT.isiLive = function (list) { segs = list.map(function (g) { return { r: g.r, ti: tIdx(g.k), t0: g.t0, t1: g.t1 }; }); sheet(); mark(au.currentTime, true); };
+    AT.catat = function (t, ms) { note(t, ms); };
     $('file').addEventListener('change', function () { if (this.files[0]) openFile(this.files[0]); });
     var dz = $('drop'); ['dragover', 'dragenter'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add('over'); }); });
     ['dragleave', 'drop'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.remove('over'); }); });

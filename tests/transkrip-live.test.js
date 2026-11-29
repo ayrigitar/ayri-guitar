@@ -79,7 +79,7 @@ test('susunPCM: buang bagian sebelum video mulai dan tiap henti, dan potong ikla
 
 test('halaman: panel YouTube terpasang, jendela video, pemutar menggantikan <audio>, dan suara tidak disambung ke speaker', () => {
     const html = baca('transkrip.html'), js = baca('transkrip-live.js'), yt = baca('transkrip-yt.js'), wk = baca('transkrip-live-worklet.js');
-    for (const id of ['livewrap', 'livebtn', 'livep', 'lvurl', 'lvmulai', 'lvulang', 'lvlive', 'lvn', 'lvs', 'lvh', 'lvt', 'lvbar', 'lvstop', 'lvbatal', 'lvstat', 'lvm', 'lvx'])
+    for (const id of ['livewrap', 'livebtn', 'livep', 'lvurl', 'lvmulai', 'lvulang', 'lvlive', 'lvt', 'lvbar', 'lvstop', 'lvbatal', 'lvstat', 'lvm', 'lvx'])
         assert.ok(html.includes('id="' + id + '"'), id);
     assert.ok(html.indexOf('transkrip-ai/nn.js') < html.indexOf('transkrip-live.js') && html.indexOf('transkrip-live.js') < html.indexOf('transkrip-yt.js'), 'urutan skrip');
     assert.match(html, /window\.AyriTranskrip = /);
@@ -92,5 +92,8 @@ test('halaman: panel YouTube terpasang, jendela video, pemutar menggantikan <aud
     assert.ok(!/MediaRecorder|decodeAudioData|createObjectURL\(new Blob\(\[y/.test(js + yt), 'suara tidak dibuat jadi berkas');
     assert.ok(!/fetch\(/.test(yt) && !/XMLHttpRequest|sendBeacon/.test(js + yt), 'tidak ada pengiriman data');
     assert.match(yt, /youtube-nocookie\.com/);
+    assert.match(html, /name="lvlaju" value="2"/, 'pilihan cepat 2x');
+    assert.match(html, /opts && opts\.laju === 2 \? 2 : 1/, 'hanya laju 1 atau 2 (2x = tepat satu oktaf untuk analisis lama)');
+    assert.match(yt, /be\.kunci\(true\)/, 'putar\/jeda\/geser dari halaman dikunci selama analisis');
     assert.match(yt, /localStorage\.setItem\(kunci\(id\), JSON\.stringify\(AT\.hasil\(\)\)\)/, 'yang tersimpan hanya daftar chord');
 });
