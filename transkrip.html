@@ -945,6 +945,7 @@
         sh.scrollTop = a.offsetTop - (sh.clientHeight - a.offsetHeight) / 2;
     }
     if (window.ResizeObserver) new ResizeObserver(ukurBaris).observe($('sheet')); else window.addEventListener('resize', ukurBaris);
+    if (window.ResizeObserver) new ResizeObserver(function () { if (segs.length && au.paused) drawCTab(au.currentTime); }).observe($('ctab'));
     function sheet() {
         var pl = segs.length ? planBentuk() : null;
         $('sheet').innerHTML = segs.map(function (s, i) {
@@ -970,13 +971,13 @@
         g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.textBaseline = 'middle';
         segs.forEach(function (sg) {
             var x0 = ph + (sg.t0 - now) * pps, x1 = ph + (sg.t1 - now) * pps; if (x1 < -10 || x0 > W) return;
-            var on = sg.t0 <= now && now < sg.t1, past = sg.t1 <= now, w = Math.max(6, x1 - x0 - 2 * pad), name = cname(sg), fs = Math.min(26, Math.max(11, w / (name.length * 0.62)));
+            var on = sg.t0 <= now && now < sg.t1, past = sg.t1 <= now, w = Math.max(6, x1 - x0 - 2 * pad), name = cname(sg), fs = Math.min(26, Math.max(11, w / (name.length * 0.62)), (H - 10) * (shape ? 0.48 : 0.62));
             g.globalAlpha = past ? 0.45 : 1; g.fillStyle = on ? C.acc : C.card; g.strokeStyle = on ? C.acc : C.edge; g.lineWidth = 2;
             g.beginPath(); if (g.roundRect) g.roundRect(x0 + pad, 5, w, H - 10, 10); else g.rect(x0 + pad, 5, w, H - 10); g.fill(); g.stroke();
             if (on) { var pr = Math.min(1, (now - sg.t0) / Math.max(0.1, sg.t1 - sg.t0)); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(x0 + pad + 8, H - 12, Math.max(0, (w - 16) * pr), 3); }
             g.save(); g.beginPath(); g.rect(x0 + pad, 5, w, H - 10); g.clip();
-            g.textAlign = 'left'; g.fillStyle = on ? '#fff' : C.ink; g.font = '700 ' + fs.toFixed(0) + 'px ui-sans-serif,system-ui,sans-serif'; var tw = g.measureText(name).width, tx = Math.min(Math.max(x0 + pad + 8, 8), x0 + pad + w - tw - 8); if (tx < x0 + pad + 8) tx = x0 + pad + 8; g.fillText(name, tx, shape ? H / 2 - 6 : H / 2);
-            if (shape) { g.font = '600 11px ui-sans-serif,system-ui,sans-serif'; g.fillStyle = on ? 'rgba(255,255,255,.85)' : C.sub; g.fillText('bunyi ' + cname(sg, true), tx, H / 2 + 12); }
+            g.textAlign = 'left'; g.fillStyle = on ? '#fff' : C.ink; g.font = '700 ' + fs.toFixed(0) + 'px ui-sans-serif,system-ui,sans-serif'; var tw = g.measureText(name).width, tx = Math.min(Math.max(x0 + pad + 8, 8), x0 + pad + w - tw - 8); if (tx < x0 + pad + 8) tx = x0 + pad + 8; g.fillText(name, tx, shape ? 5 + (H - 10) * 0.36 : H / 2);
+            if (shape) { g.font = '600 ' + Math.max(8, Math.min(11, Math.round((H - 10) * 0.27))) + 'px ui-sans-serif,system-ui,sans-serif'; g.fillStyle = on ? 'rgba(255,255,255,.85)' : C.sub; g.fillText('bunyi ' + cname(sg, true), tx, 5 + (H - 10) * 0.79); }
             g.restore(); g.globalAlpha = 1;
         });
         if (chartOn && heard) {

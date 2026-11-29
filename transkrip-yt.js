@@ -96,17 +96,21 @@
             d.style.left = Math.max(0, Math.min(root.innerWidth - w, e.clientX - dx)) + 'px';
             d.style.top = Math.max(0, Math.min(root.innerHeight - h, e.clientY - dy)) + 'px';
         });
-        ['pointerup', 'pointercancel'].forEach(function (n) { pop.bar.addEventListener(n, function () { geser = false; }); });
+        ['pointerup', 'pointercancel'].forEach(function (n) { pop.bar.addEventListener(n, function () { if (geser) ingatPop(); geser = false; }); });
+        /* posisi dan ukuran yang dipilih pengguna diingat di browser ini; dijaga tetap di dalam layar */
+        try { var sv = JSON.parse(localStorage.getItem('ayri-yt-pop') || 'null'); if (sv && sv.w >= 240 && sv.h >= 170) { d.style.width = Math.min(sv.w, root.innerWidth - 16) + 'px'; d.style.height = Math.min(sv.h, root.innerHeight - 16) + 'px'; if (sv.x !== undefined) { d.style.right = 'auto'; d.style.bottom = 'auto'; d.style.left = Math.max(0, Math.min(root.innerWidth - 240, sv.x)) + 'px'; d.style.top = Math.max(0, Math.min(root.innerHeight - 170, sv.y)) + 'px'; } } } catch (e) {}
+        if (root.ResizeObserver) { var rt = 0; new ResizeObserver(function () { if (d.hidden) return; clearTimeout(rt); rt = setTimeout(ingatPop, 400); }).observe(d); }
         pop.x.addEventListener('click', tutupVideo);
         pop.stop.addEventListener('click', function () { if (rekam) rekam.stop(); });
         pop.batal.addEventListener('click', function () { batal = true; if (rekam) rekam.stop(); });
     }
+    function ingatPop() { var d = pop.el, r = d.getBoundingClientRect(), o = { w: Math.round(r.width), h: Math.round(r.height) }; if (d.style.left) { o.x = Math.round(r.left); o.y = Math.round(r.top); } try { localStorage.setItem('ayri-yt-pop', JSON.stringify(o)); } catch (e) {} }
     function bukaPop(on) { pop.el.hidden = !on; }
     function blok(on) { pop.blok.hidden = !on; }
     function kemajuan(teks, persen, tombol) {
         pop.prog.hidden = teks === null;
         if (teks === null) return;
-        pop.pt.textContent = teks; pop.pbar.style.width = Math.max(0, Math.min(100, persen || 0)) + '%';
+        pop.pt.textContent = teks; pop.pt.title = teks; pop.pbar.style.width = Math.max(0, Math.min(100, persen || 0)) + '%';
         pop.stop.hidden = pop.batal.hidden = !tombol;
     }
     function bersihPop() {
@@ -195,7 +199,7 @@
         }
         function maju() {
             var v = nStart === null ? 0 : keVideo(rekam ? rekam.detik() : 0);
-            kemajuan(status || ((senyap ? 'Menganalisis tanpa suara · ' : 'Menganalisis · ') + TL.mmss(v) + (total ? ' / ' + TL.mmss(total) : '')), total ? 100 * v / total : 0, true);
+            kemajuan(status || ((senyap ? 'Senyap · ' : 'Analisis · ') + TL.mmss(v) + (total ? ' / ' + TL.mmss(total) : '')), total ? 100 * v / total : 0, true);
         }
         function akhiri(teks) { sibuk = false; AT.lepasPemutar(); bersihPop(); galat(teks || ''); ulangDicek(); }
         try {
@@ -287,7 +291,7 @@
         function keVideo(t) { var s = t * sr - (nStart || 0); cuts.forEach(function (c) { if (c[1] <= t * sr) s -= c[1] - c[0]; }); return Math.max(0, s / sr); }
         function maju() {
             var v = nStart === null ? 0 : keVideo(rekam ? rekam.detik() : 0);
-            kemajuan(status || (nStart === null ? 'Menunggu video di jendela analisis…' : 'Menganalisis di jendela terpisah · ' + TL.mmss(v) + (total ? ' / ' + TL.mmss(total) : '')), total ? 100 * v / total : 0, true);
+            kemajuan(status || (nStart === null ? 'Menunggu jendela analisis…' : 'Live · ' + TL.mmss(v) + (total ? ' / ' + TL.mmss(total) : '')), total ? 100 * v / total : 0, true);
         }
         try {
             rekam = await TL.mulai(stream, {
