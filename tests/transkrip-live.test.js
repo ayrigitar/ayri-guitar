@@ -79,7 +79,7 @@ test('susunPCM: buang bagian sebelum video mulai dan tiap henti, dan potong ikla
 
 test('halaman: panel YouTube terpasang, jendela video, pemutar menggantikan <audio>, dan suara tidak disambung ke speaker', () => {
     const html = baca('transkrip.html'), js = baca('transkrip-live.js'), yt = baca('transkrip-yt.js'), wk = baca('transkrip-live-worklet.js');
-    for (const id of ['livewrap', 'livebtn', 'livep', 'lvurl', 'lvmulai', 'lvulang', 'lvm', 'lvx', 'lvbrowser', 'ytlain'])
+    for (const id of ['livewrap', 'livebtn', 'livep', 'lvurl', 'lvmulai', 'lvulang', 'lvm', 'lvx', 'lvbrowser', 'ytlain', 'lvlangkah', 'lvbagi'])
         assert.ok(html.includes('id="' + id + '"'), id);
     assert.ok(html.indexOf('transkrip-ai/nn.js') < html.indexOf('transkrip-live.js') && html.indexOf('transkrip-live.js') < html.indexOf('transkrip-yt.js'), 'urutan skrip');
     assert.match(html, /window\.AyriTranskrip = /);
@@ -93,6 +93,13 @@ test('halaman: panel YouTube terpasang, jendela video, pemutar menggantikan <aud
     assert.ok(!/fetch\(/.test(yt) && !/XMLHttpRequest|sendBeacon/.test(js + yt), 'tidak ada pengiriman data');
     assert.match(yt, /youtube-nocookie\.com/);
     assert.match(html, /name="lvsuara" value="senyap"/, 'pilihan tanpa suara');
+    assert.match(html, /name="lvsuara" value="jendela"/, 'pilihan jendela terpisah');
+    const an = baca('transkrip-analis.html');
+    assert.match(an, /e\.origin !== location\.origin \|\| e\.source !== op/, 'jendela analisis hanya menurut halaman pembukanya');
+    assert.match(an, /postMessage\(o, location\.origin\)/, 'pesan hanya ke asal yang sama');
+    assert.match(an, /name="robots" content="noindex"/);
+    assert.match(yt, /e\.origin !== root\.location\.origin \|\| e\.source !== jendela\.w/, 'halaman hanya menerima pesan dari jendela analisisnya');
+    assert.match(yt, /audio: \{ suppressLocalAudioPlayback: true \}, selfBrowserSurface: 'exclude'/, 'jendela analisis dibagikan senyap; tab ini tidak bisa dipilih');
     assert.ok(!/lvlaju|opts\.laju/.test(html + yt), 'pilihan 2x sudah dihapus');
     assert.match(js, /audio: senyap \? \{ suppressLocalAudioPlayback: true \} : true/, 'senyap: suara tab tidak keluar speaker tapi tetap tertangkap');
     assert.match(yt, /be\.kunci\(true\)/, 'putar\/jeda\/geser dari halaman dikunci selama analisis');

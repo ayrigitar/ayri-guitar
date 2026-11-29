@@ -951,6 +951,9 @@ main.app.fit3 .t-string { min-height: 38px; }
 main.app.trans-app.lv-gulir { overflow-y: auto; }
 .lv-peringatan { padding: 8px 12px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--ink); }
 .lv-peringatan[hidden] { display: none; }
+.lv-langkah { display: grid; gap: 8px; padding: 12px 14px; border-radius: 12px; border: 1px dashed var(--accent); background: var(--accent-soft); }
+.lv-langkah[hidden] { display: none; }
+.lv-langkah p { margin: 0; font-size: .9rem; }
 .yt-body iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .yt-blok { position: absolute; left: 0; right: 0; bottom: 0; top: 30px; background: transparent; cursor: not-allowed; } /* menahan klik ke video selama analisis */
 .yt-blok[hidden] { display: none; }

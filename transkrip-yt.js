@@ -115,7 +115,7 @@
         pop.body.innerHTML = ''; blok(false); kemajuan(null); bukaPop(false);
     }
     function tutupVideo() {
-        if (sibuk) { batal = true; if (rekam) rekam.stop(); return; } /* analisis berhenti; sisanya dibereskan oleh analisis() */
+        if (sibuk) { batal = true; if (rekam) rekam.stop(); return; } /* analisis berhenti; sisanya dibereskan oleh analisis() / bagikanJendela() */
         AT.lepasPemutar(); bersihPop(); keadaan('awal');
     }
 
@@ -166,7 +166,8 @@
         ulangDicek(); return true;
     }
 
-    function senyapDipilih() { var el = document.querySelector('input[name="lvsuara"]:checked'); return !!(el && el.value === 'senyap'); }
+    function modeDipilih() { var el = document.querySelector('input[name="lvsuara"]:checked'); return el ? el.value : 'ya'; } /* ya | senyap | jendela */
+    function senyapDipilih() { return modeDipilih() === 'senyap'; }
     /* tab ini sedang tidak dilihat saat chord siap: judul tab berubah dan (bila diizinkan) notifikasi */
     function kabari(judul) {
         if (!document.hidden) return;
@@ -180,7 +181,6 @@
         if (!chromium()) { pesan(PESAN_BROWSER); return; }
         pesan(''); batal = false;
         var senyap = senyapDipilih(), stream;
-        try { localStorage.setItem('ayri-yt-suara', senyap ? 'senyap' : 'ya'); } catch (e) {}
         try { stream = await TL.tangkap(senyap); }
         catch (e) { pesan(e && e.name === 'NotAllowedError' ? 'Pembagian dibatalkan.' : 'Browser tidak bisa membagikan tab: ' + (e && e.message || e)); return; }
         try { if (root.Notification && root.Notification.permission === 'default') root.Notification.requestPermission().catch(function () {}); } catch (e) {}
@@ -252,25 +252,117 @@
         blok(false); kemajuan(null); sibuk = false; ulangDicek();
     }
 
+    /* ---------- mode "Jendela terpisah" ----------
+       Video analisis diputar di jendela kecil lain (transkrip-analis.html) yang dibagikan senyap; video di halaman ini bebas diputar dan
+       terdengar. Dua klik karena browser: klik pertama membuka jendela (pop-up), klik kedua membuka dialog berbagi. */
+    var jendela = null; /* { w, id, dur, judul, siap, dengar } */
+    function tutupJendela() { if (jendela && jendela.w && !jendela.w.closed) { try { jendela.w.postMessage({ cmd: 'tutup' }, root.location.origin); } catch (e) {} try { jendela.w.close(); } catch (e) {} } jendela = null; tampil(els.langkah, false); }
+    root.addEventListener('message', function (e) {
+        if (!jendela || e.origin !== root.location.origin || e.source !== jendela.w || !e.data || e.data.ayri !== 'analis') return;
+        var d = e.data;
+        if (d.ev === 'siap') { jendela.siap = true; jendela.dur = d.dur || 0; jendela.judul = d.judul || ''; els.bagi.disabled = false; pesan(''); }
+        if (jendela.dengar) jendela.dengar(d);
+    });
+    function siapkanJendela(id) {
+        if (sibuk) return;
+        tutupJendela();
+        var w = root.open('transkrip-analis.html?v=' + id, 'ayri-analis', 'popup=yes,width=560,height=400');
+        if (!w) { pesan('Jendela analisis diblokir browser. Izinkan pop-up untuk halaman ini (ikon di ujung kanan kolom alamat), lalu tekan Analisis video lagi.'); return; }
+        jendela = { w: w, id: id, dur: 0, judul: '', siap: false, dengar: null };
+        tampil(els.langkah, true); els.bagi.disabled = true; pesan('Membuka jendela analisis…');
+        try { root.focus(); } catch (e) {}
+    }
+    async function bagikanJendela() {
+        if (!jendela || sibuk) return;
+        if (jendela.w.closed) { tutupJendela(); pesan('Jendela analisis sudah tertutup. Tekan Analisis video lagi.'); return; }
+        var J = jendela, id = J.id, stream;
+        try { stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: { suppressLocalAudioPlayback: true }, selfBrowserSurface: 'exclude', preferCurrentTab: false }); }
+        catch (e) { pesan(e && e.name === 'NotAllowedError' ? 'Pembagian dibatalkan. Tekan lagi, lalu pilih tab "AYRI Analisis".' : 'Browser tidak bisa membagikan tab: ' + (e && e.message || e)); return; }
+        var vt = stream.getVideoTracks()[0], jenis = vt && vt.getSettings ? vt.getSettings().displaySurface : 'browser';
+        if (jenis && jenis !== 'browser') { stream.getTracks().forEach(function (t) { t.stop(); }); pesan('Yang dibagikan harus tab "AYRI Analisis" (pilihan Tab), bukan Jendela atau Layar. Coba lagi.'); return; }
+        try { if (root.Notification && root.Notification.permission === 'default') root.Notification.requestPermission().catch(function () {}); } catch (e) {}
+        sibuk = true; batal = false; ulangDicek(); tampil(els.langkah, false); pesan('');
+        var nStart = null, stall = null, cuts = [], videoSelesai = false, selesai, tunggu = new Promise(function (r) { selesai = r; }), total = J.dur, sr = 22050, status = '', galatAkhir = '';
+        function keVideo(t) { var s = t * sr - (nStart || 0); cuts.forEach(function (c) { if (c[1] <= t * sr) s -= c[1] - c[0]; }); return Math.max(0, s / sr); }
+        function maju() {
+            var v = nStart === null ? 0 : keVideo(rekam ? rekam.detik() : 0);
+            kemajuan(status || (nStart === null ? 'Menunggu video di jendela analisis…' : 'Menganalisis di jendela terpisah · ' + TL.mmss(v) + (total ? ' / ' + TL.mmss(total) : '')), total ? 100 * v / total : 0, true);
+        }
+        try {
+            rekam = await TL.mulai(stream, {
+                status: function (t) { status = t; maju(); }, waktu: maju,
+                hasil: function (h) { if (nStart === null) return; AT.isiLive(TL.gabung(h.frozen, h.live).map(function (g) { return { r: g.r, k: g.k, t0: keVideo(g.t0), t1: keVideo(g.t1) }; }).filter(function (g) { return g.t1 > g.t0; })); },
+                galat: function (t) { catatan(t); }, selesai: function (a) { selesai(a); }
+            });
+            sr = rekam.sr;
+        } catch (e) {
+            sibuk = false; ulangDicek(); tampil(els.langkah, true);
+            pesan(e && e.message === 'tanpa-audio' ? 'Audionya tidak ikut terbagi. Ulangi, pilih tab "AYRI Analisis", lalu centang "Bagikan audio tab".' : 'Gagal memulai: ' + (e && e.message || e));
+            return;
+        }
+        var nomor = function () { return rekam ? rekam.nomor() : 0; };
+        J.dengar = function (d) {
+            if (d.ev === 'state') {
+                var s = d.s;
+                if (s === 1) { if (nStart === null) nStart = nomor(); else if (stall !== null) { cuts.push([stall, nomor()]); stall = null; } }
+                else if ((s === 2 || s === 3) && nStart !== null && stall === null) stall = nomor();
+                else if (s === 0) { videoSelesai = true; if (rekam) rekam.stop(); }
+            } else if (d.ev === 'galat') { batal = true; galatAkhir = d.c === -1 ? 'Pemutar YouTube tidak bisa dimuat di jendela analisis.' : galatVideo(d.c); if (rekam) rekam.stop(); }
+            else if (d.ev === 'tutup') { if (rekam) rekam.stop(); } /* jendela ditutup: pakai yang sudah terekam */
+        };
+        /* video di halaman ini: pemutar biasa (tidak dikunci), terdengar seperti biasa */
+        var judul = J.judul || 'Video ' + id;
+        AT.lepasPemutar();
+        try { player = await bikinPemutar(id); } catch (e) { rekam.stop(); await tunggu; rekam.lepas(); rekam = null; tutupJendela(); sibuk = false; AT.lepasPemutar(); bersihPop(); galat(e && e.message || 'Video gagal dimuat.'); ulangDicek(); return; }
+        if (!total) total = player.getDuration() || 0;
+        try { judul = J.judul || player.getVideoData().title || judul; } catch (e) {}
+        pop.ttl.textContent = judul;
+        var be = Backend(player); hand = { state: be.state, error: function (code) { catatan(galatVideo(code)); } };
+        AT.pakaiPemutar(be); AT.mulaiLive(judul, total); keadaan('app'); maju();
+        AT.catat('Menganalisis di jendela terpisah: chord terisi sambil berjalan. Video di sini bebas diputar kapan saja.', 9000);
+        try { J.w.postMessage({ cmd: 'mulai' }, root.location.origin); } catch (e) {}
+        await tunggu;
+        var mentah = rekam.pcm(); rekam.lepas(); rekam = null;
+        tutupJendela();
+        if (batal) { sibuk = false; AT.lepasPemutar(); bersihPop(); galat(galatAkhir); ulangDicek(); return; }
+        var pcm = TL.susunPCM(mentah, sr, nStart === null ? 0 : nStart, cuts, total); mentah = null;
+        if (pcm.length < TL.C.MINPCM * sr) { sibuk = false; kemajuan(null); catatan('Rekaman terlalu singkat (kurang dari ' + TL.C.MINPCM + ' detik) untuk dirapikan; chord sementara tetap tampil.'); ulangDicek(); return; }
+        var durasi = Math.min(total || 1e9, pcm.length / sr), geser = videoSelesai && total ? Math.abs(pcm.length / sr - total) : 0;
+        kemajuan('Merapikan chord…', 100, false);
+        var posisi = 0, jalan = false; try { posisi = player.getCurrentTime() || 0; jalan = player.getPlayerState() === 1; } catch (e) {}
+        try {
+            await AT.bukaPCM(pcm, sr, judul, durasi);
+            pcm = null; simpan(id); kabari(judul);
+            /* tampilan dibangun ulang; posisi dan status putar pengguna dipertahankan */
+            try { AT.lanjutkan(posisi, jalan); } catch (e) {}
+            if (!videoSelesai) catatan('Dihentikan sebelum video selesai: chord hanya sampai ' + TL.mmss(durasi) + '.');
+            else if (geser > 3) catatan('Panjang rekaman berbeda ' + Math.round(geser) + ' detik dari video (mungkin ada iklan). Bila chord terasa bergeser, pakai tombol Waktu atau Analisis ulang.');
+            else AT.catat('Chord sudah dirapikan.', 4000);
+        } catch (e) { catatan('Analisis gagal: ' + (e && e.message || e)); }
+        kemajuan(null); sibuk = false; ulangDicek();
+    }
+
     var PESAN_BROWSER = 'Browser ini belum bisa membagikan suara tab (Firefox dan Safari hanya membagikan gambar layar). Buka halaman ini di Chrome atau Edge di komputer untuk menganalisis video.';
     function pasang() {
-        els = { wrap: $('livewrap'), btn: $('livebtn'), panel: $('livep'), url: $('lvurl'), mulai: $('lvmulai'), ulang: $('lvulang'), tutup: $('lvx'), msg: $('lvm'), drop: $('drop'), info: $('lvbrowser'), lain: $('ytlain') };
+        els = { wrap: $('livewrap'), btn: $('livebtn'), panel: $('livep'), url: $('lvurl'), mulai: $('lvmulai'), ulang: $('lvulang'), tutup: $('lvx'), msg: $('lvm'), drop: $('drop'), info: $('lvbrowser'), lain: $('ytlain'), langkah: $('lvlangkah'), bagi: $('lvbagi') };
         if (!els.btn || !TL.bisaTampil()) return;
         bangunPop(); tampil(els.wrap, true);
         if (!chromium() && els.info) { els.info.textContent = PESAN_BROWSER; els.info.hidden = false; }
-        try { if (localStorage.getItem('ayri-yt-suara') === 'senyap') { var r2 = document.querySelector('input[name="lvsuara"][value="senyap"]'); if (r2) r2.checked = true; } } catch (e) {}
+        try { var mt = localStorage.getItem('ayri-yt-suara'); if (mt === 'senyap' || mt === 'jendela') { var r2 = document.querySelector('input[name="lvsuara"][value="' + mt + '"]'); if (r2) r2.checked = true; } } catch (e) {}
+        [].forEach.call(document.querySelectorAll('input[name="lvsuara"]'), function (r) { r.addEventListener('change', function () { try { localStorage.setItem('ayri-yt-suara', modeDipilih()); } catch (e) {} if (modeDipilih() !== 'jendela') tutupJendela(); }); });
+        els.bagi.addEventListener('click', bagikanJendela);
         /* browser tanpa dukungan senyap (suppressLocalAudioPlayback): pilihan itu disembunyikan */
-        if (!TL.bisaSenyap()) { var rs = document.querySelector('input[name="lvsuara"][value="senyap"]'); if (rs) { rs.closest('label').hidden = true; } var ry = document.querySelector('input[name="lvsuara"][value="ya"]'); if (ry) ry.checked = true; }
+        if (!TL.bisaSenyap()) { ['senyap', 'jendela'].forEach(function (v) { var rs = document.querySelector('input[name="lvsuara"][value="' + v + '"]'); if (rs) rs.closest('label').hidden = true; }); var ry = document.querySelector('input[name="lvsuara"][value="ya"]'); if (ry) ry.checked = true; }
         els.btn.addEventListener('click', bukaPanel);
-        els.tutup.addEventListener('click', function () { keadaan(player ? 'app' : 'awal'); });
-        els.url.addEventListener('input', ulangDicek);
+        els.tutup.addEventListener('click', function () { if (!sibuk) tutupJendela(); keadaan(player ? 'app' : 'awal'); });
+        els.url.addEventListener('input', function () { if (!sibuk) tutupJendela(); ulangDicek(); });
         els.url.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); if (!els.mulai.disabled) els.mulai.click(); } });
         els.mulai.addEventListener('click', function () {
             var id = TL.idYoutube(els.url.value);
             if (!id) { pesan('Tautan YouTube tidak dikenali. Tempel alamat video, misalnya https://www.youtube.com/watch?v=…'); return; }
-            if (ambil(id)) bukaTersimpan(id); else analisis(id);
+            if (ambil(id)) bukaTersimpan(id); else if (modeDipilih() === 'jendela') siapkanJendela(id); else analisis(id);
         });
-        els.ulang.addEventListener('click', function () { var id = TL.idYoutube(els.url.value); if (id) { try { localStorage.removeItem(kunci(id)); } catch (e) {} ulangDicek(); analisis(id); } });
+        els.ulang.addEventListener('click', function () { var id = TL.idYoutube(els.url.value); if (id) { try { localStorage.removeItem(kunci(id)); } catch (e) {} ulangDicek(); if (modeDipilih() === 'jendela') siapkanJendela(id); else analisis(id); } });
         /* dari daftar chord: buka panel untuk video lain (video yang sedang terbuka dijeda, tetap bisa kembali lewat Tutup) */
         if (els.lain) { els.lain.hidden = false; els.lain.addEventListener('click', function () { var d = $('dr-list'); if (d) d.hidden = true; if (player) { try { player.pauseVideo(); } catch (e) {} } bukaPanel(); }); }
     }
