@@ -950,6 +950,14 @@ main.app.fit3 .t-string { min-height: 38px; }
 .yt-pbar { display: block; height: 3px; margin: 6px -10px 0; background: rgba(255, 255, 255, .15); }
 .yt-pbar b { display: block; height: 100%; width: 0; background: var(--accent, #c98a2b); transition: width .4s linear; }
 main.app.trans-app.lv-gulir { overflow-y: auto; }
+/* selama berbagi tab: tinggi halaman tetap seperti sebelum bilah "Sharing" browser muncul (transkrip-yt.js), halaman boleh digulir */
+html.lv-tetap body.app-page { height: auto; min-height: var(--lv-h); overflow: visible; }
+html.lv-tetap main.app { height: var(--lv-h); }
+@media (min-width: 900px) {
+  html.lv-tetap.lv-ge620 main.app:not(.fit1):not(.fit2):not(.fit3) canvas.ctab { height: 68px; }
+  html.lv-tetap.lv-ge690 main.app.trans-app:not(.fit1):not(.fit2):not(.fit3) { gap: 16px; }
+  html.lv-tetap.lv-ge700 main.app:not(.fit1):not(.fit2):not(.fit3) .tr-bar { --tb: 48px; --go: 66px; }
+}
 .lv-peringatan { padding: 8px 12px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent-soft); color: var(--ink); }
 .lv-peringatan[hidden] { display: none; }
 .lv-langkah { display: grid; gap: 8px; padding: 12px 14px; border-radius: 12px; border: 1px dashed var(--accent); background: var(--accent-soft); }
