@@ -92,8 +92,9 @@ test('halaman: panel YouTube terpasang, jendela video, pemutar menggantikan <aud
     assert.ok(!/MediaRecorder|decodeAudioData|createObjectURL\(new Blob\(\[y/.test(js + yt), 'suara tidak dibuat jadi berkas');
     assert.ok(!/fetch\(/.test(yt) && !/XMLHttpRequest|sendBeacon/.test(js + yt), 'tidak ada pengiriman data');
     assert.match(yt, /youtube-nocookie\.com/);
-    assert.match(html, /name="lvlaju" value="2"/, 'pilihan cepat 2x');
-    assert.match(html, /opts && opts\.laju === 2 \? 2 : 1/, 'hanya laju 1 atau 2 (2x = tepat satu oktaf untuk analisis lama)');
+    assert.match(html, /name="lvsuara" value="senyap"/, 'pilihan tanpa suara');
+    assert.ok(!/lvlaju|opts\.laju/.test(html + yt), 'pilihan 2x sudah dihapus');
+    assert.match(js, /audio: senyap \? \{ suppressLocalAudioPlayback: true \} : true/, 'senyap: suara tab tidak keluar speaker tapi tetap tertangkap');
     assert.match(yt, /be\.kunci\(true\)/, 'putar\/jeda\/geser dari halaman dikunci selama analisis');
     assert.match(yt, /localStorage\.setItem\(kunci\(id\), JSON\.stringify\(AT\.hasil\(\)\)\)/, 'yang tersimpan hanya daftar chord');
 });

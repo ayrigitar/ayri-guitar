@@ -166,7 +166,7 @@
         ulangDicek(); return true;
     }
 
-    function lajuPilihan() { var el = document.querySelector('input[name="lvlaju"]:checked'); return el && el.value === '2' ? 2 : 1; }
+    function senyapDipilih() { var el = document.querySelector('input[name="lvsuara"]:checked'); return !!(el && el.value === 'senyap'); }
     /* tab ini sedang tidak dilihat saat chord siap: judul tab berubah dan (bila diizinkan) notifikasi */
     function kabari(judul) {
         if (!document.hidden) return;
@@ -179,22 +179,22 @@
         if (sibuk) return;
         if (!chromium()) { pesan(PESAN_BROWSER); return; }
         pesan(''); batal = false;
-        var laju = lajuPilihan(), stream;
-        try { localStorage.setItem('ayri-yt-laju', String(laju)); } catch (e) {}
-        try { stream = await TL.tangkap(); }
+        var senyap = senyapDipilih(), stream;
+        try { localStorage.setItem('ayri-yt-suara', senyap ? 'senyap' : 'ya'); } catch (e) {}
+        try { stream = await TL.tangkap(senyap); }
         catch (e) { pesan(e && e.name === 'NotAllowedError' ? 'Pembagian dibatalkan.' : 'Browser tidak bisa membagikan tab: ' + (e && e.message || e)); return; }
         try { if (root.Notification && root.Notification.permission === 'default') root.Notification.requestPermission().catch(function () {}); } catch (e) {}
         sibuk = true; ulangDicek();
         var nStart = null, stall = null, cuts = [], videoSelesai = false, selesai, tunggu = new Promise(function (r) { selesai = r; }), total = 0, sr = 22050, status = '';
-        /* waktu rekaman (detik sejak tangkap mulai) -> waktu video: buang sebelum video mulai dan bagian henti, lalu kali laju */
+        /* waktu rekaman (detik sejak tangkap mulai) -> waktu video: buang sebelum video mulai dan bagian henti */
         function keVideo(t) {
             var s = t * sr - (nStart || 0);
             cuts.forEach(function (c) { if (c[1] <= t * sr) s -= c[1] - c[0]; });
-            return Math.max(0, s / sr * laju);
+            return Math.max(0, s / sr);
         }
         function maju() {
             var v = nStart === null ? 0 : keVideo(rekam ? rekam.detik() : 0);
-            kemajuan(status || ((laju === 2 ? 'Menganalisis 2× · ' : 'Menganalisis · ') + TL.mmss(v) + (total ? ' / ' + TL.mmss(total) : '')), total ? 100 * v / total : 0, true);
+            kemajuan(status || ((senyap ? 'Menganalisis tanpa suara · ' : 'Menganalisis · ') + TL.mmss(v) + (total ? ' / ' + TL.mmss(total) : '')), total ? 100 * v / total : 0, true);
         }
         function akhiri(teks) { sibuk = false; AT.lepasPemutar(); bersihPop(); galat(teks || ''); ulangDicek(); }
         try {
@@ -230,20 +230,20 @@
         var galatAkhir = '';
         /* tampilan transkrip langsung terbuka; chord terisi sambil video berjalan */
         AT.pakaiPemutar(be); AT.mulaiLive(judul, total); keadaan('app');
-        AT.catat(laju === 2 ? 'Menganalisis cepat (2×): chord terisi sambil video berjalan.' : 'Menganalisis: chord terisi sambil video berjalan (tertinggal 3–5 detik). Silakan ikut main.', 8000);
+        AT.catat(senyap ? 'Menganalisis tanpa suara: chord terisi sambil video berjalan. Suara kembali setelah selesai.' : 'Menganalisis: chord terisi sambil video berjalan (tertinggal 3–5 detik). Silakan ikut main.', 8000);
         blok(true); maju();
-        try { player.seekTo(0, true); player.setPlaybackRate(laju); player.playVideo(); } catch (e) {}
+        try { player.seekTo(0, true); player.setPlaybackRate(1); player.playVideo(); } catch (e) {}
         await tunggu;
         var mentah = rekam.pcm(); rekam.lepas(); rekam = null;
         be.kunci(false);
         if (batal) { akhiri(galatAkhir); return; }
-        var pcm = TL.susunPCM(mentah, sr, nStart === null ? 0 : nStart, cuts, total / laju); mentah = null;
-        if (pcm.length * laju < TL.C.MINPCM * sr) { akhiri('Rekaman terlalu singkat (kurang dari ' + TL.C.MINPCM + ' detik) untuk dianalisis.'); return; }
-        var durasi = Math.min(total || 1e9, pcm.length / sr * laju), geser = videoSelesai && total ? Math.abs(pcm.length / sr * laju - total) : 0;
+        var pcm = TL.susunPCM(mentah, sr, nStart === null ? 0 : nStart, cuts, total); mentah = null;
+        if (pcm.length < TL.C.MINPCM * sr) { akhiri('Rekaman terlalu singkat (kurang dari ' + TL.C.MINPCM + ' detik) untuk dianalisis.'); return; }
+        var durasi = Math.min(total || 1e9, pcm.length / sr), geser = videoSelesai && total ? Math.abs(pcm.length / sr - total) : 0;
         kemajuan('Merapikan chord…', 100, false);
         try { player.pauseVideo(); player.setPlaybackRate(1); player.seekTo(0, true); } catch (e) {}
         try {
-            await AT.bukaPCM(pcm, sr, judul, durasi, laju);
+            await AT.bukaPCM(pcm, sr, judul, durasi);
             pcm = null; simpan(id); kabari(judul);
             if (!videoSelesai) catatan('Dihentikan sebelum video selesai: chord hanya sampai ' + TL.mmss(durasi) + '.');
             else if (geser > 3) catatan('Panjang rekaman berbeda ' + Math.round(geser) + ' detik dari video (mungkin ada iklan). Bila chord terasa bergeser, pakai tombol Waktu atau Analisis ulang.');
@@ -258,7 +258,9 @@
         if (!els.btn || !TL.bisaTampil()) return;
         bangunPop(); tampil(els.wrap, true);
         if (!chromium() && els.info) { els.info.textContent = PESAN_BROWSER; els.info.hidden = false; }
-        try { if (localStorage.getItem('ayri-yt-laju') === '2') { var r2 = document.querySelector('input[name="lvlaju"][value="2"]'); if (r2) r2.checked = true; } } catch (e) {}
+        try { if (localStorage.getItem('ayri-yt-suara') === 'senyap') { var r2 = document.querySelector('input[name="lvsuara"][value="senyap"]'); if (r2) r2.checked = true; } } catch (e) {}
+        /* browser tanpa dukungan senyap (suppressLocalAudioPlayback): pilihan itu disembunyikan */
+        if (!TL.bisaSenyap()) { var rs = document.querySelector('input[name="lvsuara"][value="senyap"]'); if (rs) { rs.closest('label').hidden = true; } var ry = document.querySelector('input[name="lvsuara"][value="ya"]'); if (ry) ry.checked = true; }
         els.btn.addEventListener('click', bukaPanel);
         els.tutup.addEventListener('click', function () { keadaan(player ? 'app' : 'awal'); });
         els.url.addEventListener('input', ulangDicek);

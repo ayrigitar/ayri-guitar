@@ -184,12 +184,14 @@
         };
     }
 
-    /* dialog resmi browser: pengguna memilih sendiri; tab ini disorot lebih dulu (preferCurrentTab) */
-    async function tangkap() {
-        return navigator.mediaDevices.getDisplayMedia({ video: true, audio: true, selfBrowserSurface: 'include', preferCurrentTab: true });
+    /* dialog resmi browser: pengguna memilih sendiri; tab ini disorot lebih dulu (preferCurrentTab).
+       senyap: tab yang dibagikan tidak terdengar dari speaker selama dibagikan, tapi suaranya tetap tertangkap (suppressLocalAudioPlayback, Chrome/Edge 109+) */
+    async function tangkap(senyap) {
+        return navigator.mediaDevices.getDisplayMedia({ video: true, audio: senyap ? { suppressLocalAudioPlayback: true } : true, selfBrowserSurface: 'include', preferCurrentTab: true });
     }
+    function bisaSenyap() { try { return !!navigator.mediaDevices.getSupportedConstraints().suppressLocalAudioPlayback; } catch (e) { return false; } }
     /* tombol YouTube tampil di komputer; browser yang tidak bisa membagikan suara tab mendapat penjelasan di panel (transkrip-yt.js) */
     function bisaTampil() { return !!(root.Worker && root.WebAssembly && root.ChordNet && !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)); }
-    api.bisa = bisa; api.bisaTampil = bisaTampil; api.mulai = mulai; api.tangkap = tangkap;
+    api.bisa = bisa; api.bisaTampil = bisaTampil; api.bisaSenyap = bisaSenyap; api.mulai = mulai; api.tangkap = tangkap;
 
 })(typeof window !== 'undefined' ? window : globalThis);
