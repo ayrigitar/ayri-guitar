@@ -151,26 +151,20 @@
         <h1 class="sr-only">Transkrip Chord Otomatis dari Lagu</h1>
         <label class="drop" id="drop" for="file"><span class="drop__icon" aria-hidden="true"><svg class="ic"><use href="#i-music"/></svg></span><b>Pilih file lagu</b><span>MP3, M4A, WAV. Dianalisis di perangkat Anda, tidak diunggah.<br>Atau seret file ke sini.</span></label>
         <input type="file" id="file" accept="audio/*,.json,application/json" hidden>
-        <div class="lv-wrap" id="livewrap" hidden><button type="button" class="chip" id="livebtn">Chord live dari video atau tab (PC)</button></div>
+        <div class="lv-wrap" id="livewrap" hidden><button type="button" class="chip" id="livebtn">Transkrip dari video YouTube (PC)</button></div>
         <section class="t-card lv" id="livep" hidden aria-labelledby="lvh2">
-            <div class="lv-top"><h2 id="lvh2">Chord live dari video</h2><button type="button" class="chip" id="lvx">Tutup</button></div>
-            <p class="hint">Tempel tautan YouTube, putar videonya di sini, lalu tekan <b>Mulai tangkap audio</b>. Di dialog browser, pilih <b>tab ini</b> dan pastikan <b>Bagikan audio tab</b> tercentang. Chord muncul sambil lagu berjalan, tertinggal sekitar 3&ndash;5 detik.</p>
-            <div class="pg-row"><input id="lvurl" class="srch" type="url" inputmode="url" autocomplete="off" style="flex:1;min-width:0" placeholder="Tempel tautan YouTube" aria-label="Tautan video YouTube"><button type="button" class="chip" id="lvtampil">Tampilkan video</button></div>
-            <div class="lv-vid" id="lvvid" hidden></div>
-            <div class="pg-row"><button type="button" class="t-btn" id="lvmulai" style="min-height:46px;font-size:1rem" disabled>Mulai tangkap audio</button><button type="button" class="chip" id="lvlain" title="Bagikan tab YouTube yang terbuka di tempat lain">Bagikan tab lain</button></div>
+            <div class="lv-top"><h2 id="lvh2">Transkrip dari video YouTube</h2><button type="button" class="chip" id="lvx">Tutup</button></div>
+            <p class="hint">Tempel tautan YouTube, lalu tekan <b>Analisis video</b>. Di dialog browser pilih <b>tab ini</b> dan centang <b>Bagikan audio tab</b>. Video lalu diputar otomatis <b>sekali dari awal</b> di jendela kecil sementara chord dianalisis (jangan dijeda atau di-mute; suara speaker boleh dikecilkan). Setelah selesai, tampilan transkrip lengkap terbuka dan video itu menjadi pemutarnya. Hasilnya tersimpan di browser ini, jadi tautan yang sama lain kali langsung terbuka.</p>
+            <div class="pg-row"><input id="lvurl" class="srch" type="url" inputmode="url" autocomplete="off" style="flex:1;min-width:0" placeholder="Tempel tautan YouTube" aria-label="Tautan video YouTube"><button type="button" class="t-btn" id="lvmulai" style="min-height:46px;font-size:1rem">Analisis video</button><button type="button" class="chip" id="lvulang" hidden>Analisis ulang</button></div>
             <div id="lvlive" hidden>
                 <div class="lv-now"><div class="tr-cn" id="lvn">&ndash;</div><div class="hint" id="lvs"></div></div>
                 <div class="lv-h" id="lvh" aria-label="Chord terakhir"></div>
-                <div class="pg-row"><span class="lv-t" id="lvt">0:00</span><button type="button" class="chip" id="lvstop">Berhenti</button></div>
+                <div class="pg-row"><span class="lv-t" id="lvt">0:00</span><progress id="lvbar" class="lv-bar" max="100" value="0" aria-label="Kemajuan analisis"></progress></div>
+                <div class="pg-row"><button type="button" class="chip" id="lvstop">Hentikan dan pakai yang sudah terekam</button><button type="button" class="chip" id="lvbatal">Batal</button></div>
                 <p class="hint" id="lvstat" role="status"></p>
             </div>
-            <div id="lvdone" hidden>
-                <p class="hint" id="lvdt"></p>
-                <div class="pg-row"><button type="button" class="t-btn" id="lvr" style="min-height:46px;font-size:1rem">Rapikan (analisis penuh)</button><button type="button" class="chip" id="lvj" disabled>Simpan chord (.json)</button></div>
-                <ol class="lv-l" id="lvl"></ol>
-            </div>
             <p class="hint" id="lvm" role="status"></p>
-            <p class="hint">Untuk latihan pribadi. Suara dianalisis di perangkat Anda, tidak diunggah dan tidak disimpan ke berkas; hanya daftar chord yang bisa disimpan. Patuhi aturan YouTube dan hak cipta lagunya.</p>
+            <p class="hint">Untuk latihan pribadi. Suara dianalisis di perangkat Anda, hanya ada di memori selama analisis lalu dibuang, dan tidak diunggah; yang tersimpan di browser hanya daftar chord. Patuhi aturan YouTube dan hak cipta lagunya.</p>
         </section>
         <div class="prgb" id="prog" hidden><div class="prgt"><div id="bar"></div></div><span id="ptxt"></span></div>
         <div class="tapp" id="app" hidden>
@@ -271,9 +265,10 @@
         <h2>Chord-nya salah?</h2>
         <p class="t-help">Tekan <b>&#9998; Edit chord</b> di bawah chord besar. Untuk chord yang sedang tampil Anda bisa <b>Ganti</b> (pilih nada dan jenis lain), <b>Tambah</b> chord baru mulai dari posisi lagu sekarang, atau <b>Hapus</b> (waktunya digabung ke chord sebelumnya). Tip: jeda lagu tepat di tempat chord seharusnya berganti, lalu pakai Tambah.</p>
         <p class="t-help">Semua edit <b>tersimpan otomatis</b> untuk lagu itu di browser ini, dan dipakai lagi saat lagu yang sama dibuka. Salah edit? Tekan <b>&#8630;</b> (urungkan) atau <b>&#8631;</b> (ulangi), atau Ctrl+Z / Ctrl+Y. <b>Kembalikan semua ke awal</b> (di panel Edit chord dan di daftar chord) menghapus semua edit lagu itu, dengan peringatan dulu.</p>
-        <h2>Chord live dari video atau tab (PC)</h2>
-        <p class="t-help">Di Chrome atau Edge di komputer, tekan <b>Chord live dari video atau tab</b>. Tempel tautan YouTube, tekan <b>Tampilkan video</b>, lalu <b>Mulai tangkap audio</b>. Di dialog browser pilih <b>tab ini</b> dan centang <b>Bagikan audio tab</b> (pilihan Layar atau Jendela tidak membawa suara). Chord muncul sambil video diputar, tertinggal sekitar 3&ndash;5 detik karena jaringan perlu mendengar sedikit konteks. Putar video dengan kecepatan biasa dan hindari iklan: suara iklan ikut terbaca. Saat video dijeda, chord menampilkan tanda &ndash;.</p>
-        <p class="t-help">Tombol <b>Rapikan</b> menganalisis seluruh rekaman dengan cara yang sama seperti file lagu (lebih akurat dari tampilan live), lalu suaranya dibuang dari memori. Hasilnya berupa daftar chord yang bisa disimpan (.json) dan dimuat lagi bersama file audio yang Anda miliki. Suara tidak diputar ulang, tidak diunggah, dan tidak disimpan. Fitur ini untuk latihan pribadi; patuhi aturan YouTube dan hak cipta lagunya. Tidak tersedia di HP: browser HP tidak mengizinkan halaman mengambil suara tab.</p>
+        <h2>Transkrip dari video YouTube (PC)</h2>
+        <p class="t-help">Di Chrome atau Edge di komputer, tekan <b>Transkrip dari video YouTube</b>, tempel tautan, lalu <b>Analisis video</b>. Di dialog browser pilih <b>tab ini</b> dan centang <b>Bagikan audio tab</b> (pilihan Layar atau Jendela tidak membawa suara). Video diputar otomatis sekali dari awal di jendela kecil yang bisa digeser dan diubah ukurannya, sementara chord dianalisis; lamanya sama dengan lagunya, ditambah satu atau dua menit untuk merapikan hasil. Jangan dijeda, digeser, atau di-mute; suara speaker boleh dikecilkan. Iklan di depan video biasanya otomatis dipotong, tapi hasil bisa bergeser bila ada iklan di tengah.</p>
+        <p class="t-help">Setelah selesai, tampilannya sama dengan transkrip dari file: chord besar, garis waktu, bentuk jari, loop A&ndash;B, kecepatan, kapo, dan edit. Videonya menjadi pemutar (tombol putar, jeda, dan geser di halaman ini mengendalikan video). Pilihan kecepatan memakai kecepatan terdekat yang disediakan YouTube. Hasil chord tersimpan di browser ini sehingga tautan yang sama langsung terbuka; tombol <b>Analisis ulang</b> mengulang dari awal.</p>
+        <p class="t-help">Suara tidak diputar ulang, tidak diunggah, dan tidak ditulis ke berkas; hanya ada di memori selama analisis lalu dibuang. Fitur ini untuk latihan pribadi, jadi patuhi aturan YouTube dan hak cipta lagunya. Video yang melarang ditanam di halaman lain tidak bisa dipakai (pakai file audionya). Tidak tersedia di HP: browser HP tidak mengizinkan halaman mengambil suara tab.</p>
         <h2>Klik sebelum mulai dan tempo</h2>
         <p class="t-help"><b>Klik sebelum mulai</b>: saat menekan Putar, metronom berbunyi 2 atau 4 kali dulu supaya Anda siap di ketukan pertama. Angka di sebelahnya adalah <b>tempo lagu dalam BPM</b> (ketukan per menit), terisi otomatis dari lagu dan menentukan kecepatan klik. Bila kliknya terasa dua kali terlalu cepat, tekan <b>&frac12;</b>.</p>
         <a class="t-cta" href="index.html#harga"><strong>Butuh gitar yang enak dimainkan?</strong><br>Lihat estimasi biaya setup &amp; servis di Toko Gitar AYRI Bogor &rarr;</a>
@@ -283,6 +278,7 @@
     <script src="transkrip-ai/chordnet.js" defer></script>
     <script src="transkrip-ai/nn.js" defer></script>
     <script src="transkrip-live.js" defer></script>
+    <script src="transkrip-yt.js" defer></script>
     <script>
 (function () {
     var $ = function (i) { return document.getElementById(i); };
@@ -295,7 +291,29 @@
     st.bpm = Math.max(40, Math.min(220, Math.round(+st.bpm) || 90));
     st.capo = Math.max(-11, Math.min(11, Math.round(+st.capo) || 0)); if (!INSTS[st.inst]) st.inst = 'gtr'; I = INSTS[st.inst]; st.skip = 5;
     function save() { try { localStorage.setItem('ayri-trans', JSON.stringify({ inst: st.inst, capo: st.capo, rate: st.rate, count: st.count, bpm: st.bpm, level: st.level, eja: st.eja })); } catch (e) {} }
-    var au = $('au'), segs = [], dur = 0, fname = '', objUrl = null, cur = -2, raf = 0, pending = null, dragging = false, counting = false, ac2 = null, shown = -1;
+    /* Sumber suara/putar: elemen <audio> untuk file, atau pemutar lain (video YouTube di transkrip-yt.js) yang dipasang lewat pasang().
+       Sisa halaman memakai `au` seperti elemen audio biasa (currentTime, paused, play, pause, playbackRate, duration, peristiwa). */
+    function Sumber(el) {
+        var b = null, ls = {}, o = {};
+        function emit(n) { (ls[n] || []).slice().forEach(function (l) { if (l.once) ls[n].splice(ls[n].indexOf(l), 1); l.f.call(o, { type: n }); }); }
+        ['play', 'pause', 'ended', 'seeked', 'loadedmetadata'].forEach(function (n) { el.addEventListener(n, function () { if (!b) emit(n); }); });
+        function dp(name, get, set) { Object.defineProperty(o, name, { get: get, set: set, enumerable: true }); }
+        dp('currentTime', function () { return b ? b.t() : el.currentTime; }, function (v) { if (b) b.seek(v); else el.currentTime = v; });
+        dp('paused', function () { return b ? b.paused() : el.paused; });
+        dp('duration', function () { return b ? b.dur() : el.duration; });
+        dp('readyState', function () { return b ? (b.dur() > 0 ? 4 : 0) : el.readyState; });
+        dp('playbackRate', function () { return b ? b.rate() : el.playbackRate; }, function (v) { if (b) b.rate(v); else el.playbackRate = v; });
+        dp('src', function () { return el.src; }, function (v) { if (!b) el.src = v; });
+        ['preservesPitch', 'webkitPreservesPitch', 'mozPreservesPitch'].forEach(function (n) { dp(n, function () { return el[n]; }, function (v) { el[n] = v; }); });
+        o.addEventListener = function (n, f, opt) { (ls[n] = ls[n] || []).push({ f: f, once: !!(opt && opt.once) }); };
+        o.play = function () { if (b) { b.play(); return Promise.resolve(); } return el.play(); };
+        o.pause = function () { if (b) b.pause(); else el.pause(); };
+        o.pasang = function (nb) { if (b && b !== nb) b.lepas(); if (!b) el.pause(); b = nb; b.pasang(emit); };
+        o.lepas = function () { if (b) { var x = b; b = null; x.lepas(); } };
+        o.adaPemutar = function () { return !!b; };
+        return o;
+    }
+    var au = Sumber($('au')), segs = [], dur = 0, fname = '', objUrl = null, cur = -2, raf = 0, pending = null, dragging = false, counting = false, ac2 = null, shown = -1;
     var TT = [['maj', [0, 4, 7], [1, 0.85, 0.85], 0], ['m', [0, 3, 7], [1, 0.85, 0.85], 0], ['7', [0, 4, 7, 10], [1, 0.8, 0.8, 0.55], 0.35], ['m7', [0, 3, 7, 10], [1, 0.8, 0.8, 0.55], 0.35], ['maj7', [0, 4, 7, 11], [1, 0.8, 0.8, 0.55], 0.4], ['sus4', [0, 5, 7], [1, 0.85, 0.85], 0.5], ['dim7', [0, 3, 6, 9], [1, 0.85, 0.85, 0.85], 0.8]];
     var TIDX = TT.map(function (x) { return tIdx(x[0]); });
     var tempo = 0, chartText = '', chartOn = false;
@@ -398,11 +416,15 @@
         progress(0.02, 'Membaca audio');
         buf = await c.decodeAudioData(ab); if (c.close) c.close();
         var chl = []; for (var q = 0; q < buf.numberOfChannels; q++) chl.push(buf.getChannelData(q));
+        return analyzeBuf(chl, buf.sampleRate, buf.length, buf.duration, opts);
+    }
+    /* analisis dari suara yang sudah berupa angka (hasil decode file, atau rekaman tab di transkrip-yt.js) */
+    async function analyzeBuf(chl, sampleRate, length, duration, opts) {
         /* chord dikenali jaringan saraf (transkrip-ai/) di Worker, bersamaan dengan analisis lama (ketukan, kunci, chart) */
-        var nnF = 0, nnLive = false, nn = window.TranskripAI ? TranskripAI.chords(chl, buf.sampleRate, function (f) { nnF = f; if (nnLive) progress(nnF, 'Mengenali chord (AI)'); }) : null;
+        var nnF = 0, nnLive = false, nn = window.TranskripAI ? TranskripAI.chords(chl, sampleRate, function (f) { nnF = f; if (nnLive) progress(nnF, 'Mengenali chord (AI)'); }) : null;
         if (nn) { progBase = 0; progSpan = 0.3; }
         var res;
-        try { res = await analyzePCM(chl, buf.sampleRate, buf.length, buf.duration, opts); }
+        try { res = await analyzePCM(chl, sampleRate, length, duration, opts); }
         finally { progBase = 0; progSpan = 1; }
         if (nn) {
             progBase = 0.3; progSpan = 0.7; nnLive = true; progress(nnF, 'Mengenali chord (AI)');
@@ -1133,15 +1155,38 @@
         var segsOk = j.segs.filter(segSah); if (!segsOk.length) throw new Error('kosong');
         return { segs: segsOk, bpm: isFinite(+j.bpm) && +j.bpm > 0 ? Math.max(40, Math.min(220, +j.bpm)) : 0, duration: isFinite(+j.duration) && +j.duration > 0 ? +j.duration : 0 };
     }
+    function tampilApp() {
+        $('prog').hidden = true; $('app').hidden = false; $('drop').hidden = true; $('swap').hidden = false; $('swap').style.display = 'flex'; $('listbtn').hidden = false; $('seek').max = dur; $('seek').value = 0; $('tdur').textContent = fmt(dur); tpLama = -1; titleUi(); st.a = st.b = null; st.loop = false; st.sel = -1; loopUi(); chips(); sheet(); $('edit').hidden = true; startHistory(true);
+    }
     async function openFile(file) {
         if (/\.json$/i.test(file.name)) { try { pending = hasilSah(JSON.parse(await file.text())); $('ptxt').textContent = 'Hasil tersimpan dimuat. Sekarang pilih file audio yang sama.'; $('prog').hidden = false; $('bar').style.width = '100%'; } catch (e) { alert('File hasil tidak valid.'); } return; }
-        fname = file.name.replace(/\.[^.]+$/, ''); $('app').hidden = true; if (objUrl) URL.revokeObjectURL(objUrl); objUrl = URL.createObjectURL(file); au.src = objUrl;
+        au.lepas(); fname = file.name.replace(/\.[^.]+$/, ''); $('app').hidden = true; if (objUrl) URL.revokeObjectURL(objUrl); objUrl = URL.createObjectURL(file); au.src = objUrl;
         try {
             ana = null; akey = null; tempo = 0; chartOn = false; if (pending && pending.segs) { segs = pending.segs.map(function (a) { var g = { r: a[0], ti: a[1], t0: a[2], t1: a[3] }; if (typeof a[4] === 'string') { g.q = a[4]; g.bass = a[5] === undefined ? -1 : a[5]; } return g; }); tempo = pending.bpm || 0; if (tempo) { st.bpm = tempo; save(); } dur = pending.duration || 0; pending = null; await new Promise(function (r) { if (au.readyState > 0) r(); else au.addEventListener('loadedmetadata', r, { once: true }); }); dur = au.duration || dur; }
             else { var abuf = await file.arrayBuffer(), gt = guessTitle(file.name, abuf); $('chq').value = gt; if (gt) fname = gt; ana = await analyze(abuf); try { chartText = localStorage.getItem(chartKey()) || ''; } catch (e) { chartText = ''; } chartOn = !!chartText; $('chart').value = chartText; $('chmsg').textContent = ''; rebuild(); if (ana.bt && ana.bt.conf >= BEAT_CONF) { tempo = Math.round(ana.bt.bpm); st.bpm = Math.max(40, Math.min(220, tempo)); save(); } }
         } catch (e) { $('ptxt').textContent = e && e.batas ? e.message : 'Gagal membaca/menganalisis file ini. Coba format lain (MP3, M4A, WAV) atau file yang lebih pendek.'; $('drop').hidden = false; return; }
-        $('prog').hidden = true; $('app').hidden = false; $('drop').hidden = true; $('swap').hidden = false; $('swap').style.display = 'flex'; $('listbtn').hidden = false; $('seek').max = dur; $('seek').value = 0; $('tdur').textContent = fmt(dur); tpLama = -1; titleUi(); st.a = st.b = null; st.loop = false; st.sel = -1; loopUi(); chips(); sheet(); $('edit').hidden = true; startHistory(true);
+        tampilApp();
     }
+    /* sumber lain (video YouTube di transkrip-yt.js): hasil analisis dari suara di memori, atau hasil tersimpan */
+    async function bukaPCM(pcm, sr, judul, durasi) {
+        fname = judul; $('app').hidden = true; ana = null; akey = null; tempo = 0; chartOn = false; pending = null; $('chq').value = judul;
+        ana = await analyzeBuf([pcm], sr, pcm.length, durasi);
+        try { chartText = localStorage.getItem(chartKey()) || ''; } catch (e) { chartText = ''; } chartOn = !!chartText; $('chart').value = chartText; $('chmsg').textContent = ''; rebuild();
+        if (ana.bt && ana.bt.conf >= BEAT_CONF) { tempo = Math.round(ana.bt.bpm); st.bpm = Math.max(40, Math.min(220, tempo)); save(); }
+        dur = durasi; tampilApp();
+    }
+    function bukaTersimpan(j, judul) {
+        var p = hasilSah(j);
+        fname = judul; $('app').hidden = true; ana = null; akey = null; tempo = 0; chartOn = false; $('chq').value = judul;
+        segs = p.segs.map(function (a) { var g = { r: a[0], ti: a[1], t0: a[2], t1: a[3] }; if (typeof a[4] === 'string') { g.q = a[4]; g.bass = a[5] === undefined ? -1 : a[5]; } return g; });
+        tempo = p.bpm || 0; if (tempo) { st.bpm = tempo; save(); } dur = au.duration || p.duration;
+        tampilApp();
+    }
+    function hasilKini() { return { v: 1, name: fname, duration: dur, bpm: tempo || undefined, segs: segs.map(function (s) { var a = [s.r, s.ti, +s.t0.toFixed(2), +s.t1.toFixed(2)]; if (typeof s.q === 'string') a.push(s.q, s.bass); return a; }) }; }
+    var AT = window.AyriTranskrip;
+    AT.pakaiPemutar = function (b) { au.pasang(b); }; AT.lepasPemutar = function () { au.lepas(); };
+    AT.bukaPCM = bukaPCM; AT.bukaTersimpan = bukaTersimpan; AT.hasil = hasilKini;
+    AT.analisisBerjalan = function (p, t) { progress(p, t); };
     $('file').addEventListener('change', function () { if (this.files[0]) openFile(this.files[0]); });
     var dz = $('drop'); ['dragover', 'dragenter'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add('over'); }); });
     ['dragleave', 'drop'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.remove('over'); }); });

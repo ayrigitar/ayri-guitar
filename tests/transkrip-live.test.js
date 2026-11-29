@@ -61,16 +61,36 @@ test('idYoutube: mengenali bentuk tautan umum dan menolak yang bukan YouTube', (
         assert.equal(L.idYoutube(u), null, String(u));
 });
 
-test('halaman: panel live terpasang, memakai pemroses suara sendiri, dan tidak menyambungkan suara ke speaker', () => {
-    const html = baca('transkrip.html'), js = baca('transkrip-live.js'), wk = baca('transkrip-live-worklet.js');
-    for (const id of ['livewrap', 'livebtn', 'livep', 'lvurl', 'lvtampil', 'lvvid', 'lvmulai', 'lvlain', 'lvlive', 'lvn', 'lvs', 'lvh', 'lvt', 'lvstop', 'lvdone', 'lvdt', 'lvr', 'lvj', 'lvl', 'lvm', 'lvstat', 'lvx'])
+test('susunPCM: buang bagian sebelum video mulai dan tiap henti, dan potong iklan di depan', () => {
+    const sr = 100, mk = (n) => Float32Array.from({ length: n }, (_, i) => i);
+    /* 10 detik direkam; video mulai di detik 1; berhenti detik 4-5 (buffering); video 6 detik */
+    let out = L.susunPCM(mk(10 * sr), sr, 1 * sr, [[4 * sr, 5 * sr]], 8);
+    assert.equal(out.length, 8 * sr, 'detik 1-4 dan 5-10 = 8 detik');
+    assert.equal(out[0], 1 * sr); assert.equal(out[3 * sr], 5 * sr, 'setelah bagian henti, lanjut dari detik 5');
+    /* iklan 5 detik di depan: rekaman 11 detik, video 6 detik -> ambil 6 detik terakhir */
+    out = L.susunPCM(mk(11 * sr), sr, 0, [], 6);
+    assert.equal(out.length, 6 * sr); assert.equal(out[0], 5 * sr);
+    /* selisih kecil (<3 detik) tidak dipotong; durasi tak diketahui dibiarkan */
+    assert.equal(L.susunPCM(mk(7 * sr), sr, 0, [], 6).length, 7 * sr);
+    assert.equal(L.susunPCM(mk(7 * sr), sr, 0, [], 0).length, 7 * sr);
+    /* rentang buang yang bertumpuk atau melewati ujung tidak merusak */
+    assert.equal(L.susunPCM(mk(5 * sr), sr, 0, [[1 * sr, 3 * sr], [2 * sr, 4 * sr], [4 * sr, 9 * sr]], 0).length, 1 * sr, 'hanya detik 0-1 tersisa');
+});
+
+test('halaman: panel YouTube terpasang, jendela video, pemutar menggantikan <audio>, dan suara tidak disambung ke speaker', () => {
+    const html = baca('transkrip.html'), js = baca('transkrip-live.js'), yt = baca('transkrip-yt.js'), wk = baca('transkrip-live-worklet.js');
+    for (const id of ['livewrap', 'livebtn', 'livep', 'lvurl', 'lvmulai', 'lvulang', 'lvlive', 'lvn', 'lvs', 'lvh', 'lvt', 'lvbar', 'lvstop', 'lvbatal', 'lvstat', 'lvm', 'lvx'])
         assert.ok(html.includes('id="' + id + '"'), id);
-    assert.ok(html.indexOf('transkrip-ai/nn.js') < html.indexOf('transkrip-live.js'), 'setelah mesin chord');
+    assert.ok(html.indexOf('transkrip-ai/nn.js') < html.indexOf('transkrip-live.js') && html.indexOf('transkrip-live.js') < html.indexOf('transkrip-yt.js'), 'urutan skrip');
     assert.match(html, /window\.AyriTranskrip = /);
+    assert.match(html, /var au = Sumber\(\$\('au'\)\)/, 'sisa halaman memakai pembungkus yang bisa diganti pemutar YouTube');
+    assert.match(html, /async function analyzeBuf\(/);
     assert.match(wk, /registerProcessor\('ayri-tangkap'/);
     assert.match(js, /new root\.AudioWorkletNode\(ctx, 'ayri-tangkap'\)/);
     assert.match(js, /diam\.gain\.value = 0/, 'simpul diam: tidak ada suara ganda');
     assert.ok(!/src\.connect\(ctx\.destination\)/.test(js), 'sumber tidak langsung ke speaker');
-    assert.ok(!/MediaRecorder|decodeAudioData|new Blob\(\[[^\]]*pcm|createObjectURL\(new Blob\(\[y/.test(js), 'suara tidak dibuat jadi berkas');
-    assert.ok(!/fetch\([^)]*(upload|post)/i.test(js), 'tidak ada pengiriman suara');
+    assert.ok(!/MediaRecorder|decodeAudioData|createObjectURL\(new Blob\(\[y/.test(js + yt), 'suara tidak dibuat jadi berkas');
+    assert.ok(!/fetch\(/.test(yt) && !/XMLHttpRequest|sendBeacon/.test(js + yt), 'tidak ada pengiriman data');
+    assert.match(yt, /youtube-nocookie\.com/);
+    assert.match(yt, /localStorage\.setItem\(kunci\(id\), JSON\.stringify\(AT\.hasil\(\)\)\)/, 'yang tersimpan hanya daftar chord');
 });

@@ -11,6 +11,7 @@
         WIN: 12,        /* detik suara terakhir yang dianalisis tiap putaran */
         TICK: 2,        /* jarak antar putaran (detik suara) */
         MIN: 4,         /* analisis mulai setelah sekian detik suara terkumpul */
+        MINPCM: 20,     /* rekaman lebih pendek dari ini (detik) tidak dianalisis penuh */
         TAHAN: 4,       /* chord yang lebih tua dari ini dibekukan; ujung jendela masih boleh berubah */
         LAG: 2,         /* chord "sekarang" dibaca sekian detik sebelum ujung jendela (ujung kurang pasti: tidak ada konteks sesudahnya) */
         MAKS: 600,      /* batas rekaman, sama dengan batas lagu di halaman ini (10 menit) */
@@ -54,6 +55,22 @@
         return cari(live, t) || cari(frozen, t);
     }
     function sepi(pcm, n, sr) { return rms(pcm, n - sr, n) < C.GERBANG; }
+    /* Rekaman mentah -> suara yang sejajar dengan waktu video: buang sebelum video mulai (nStart) dan tiap henti/buffering (cuts = [[dari, sampai]]
+       dalam nomor sampel, saat itu tidak ada suara), lalu bila masih lebih panjang dari video (iklan di depan), ambil bagian akhirnya saja. */
+    function susunPCM(pcm, sr, nStart, cuts, durSec) {
+        var drop = [[0, Math.max(0, nStart | 0)]].concat((cuts || []).map(function (c) { return [c[0] | 0, c[1] | 0]; })).sort(function (x, y) { return x[0] - y[0]; });
+        var parts = [], pos = 0, total = 0;
+        drop.forEach(function (d) {
+            var a = Math.max(pos, Math.min(pcm.length, d[0])), b = Math.min(pcm.length, Math.max(d[1], a));
+            if (a > pos) { parts.push(pcm.subarray(pos, a)); total += a - pos; }
+            pos = Math.max(pos, b);
+        });
+        if (pos < pcm.length) { parts.push(pcm.subarray(pos)); total += pcm.length - pos; }
+        var out = new Float32Array(total), o = 0;
+        parts.forEach(function (p) { out.set(p, o); o += p.length; });
+        var maks = Math.round(durSec * sr);
+        return durSec > 0 && out.length > maks + 3 * sr ? out.subarray(out.length - maks) : out;
+    }
     /* id video dari berbagai bentuk tautan YouTube; null bila bukan YouTube */
     function idYoutube(teks) {
         var s = String(teks || '').trim(), m, u;
@@ -70,7 +87,7 @@
     }
     function mmss(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
 
-    var api = { C: C, jendela: jendela, rms: rms, susun: susun, gabung: gabung, cari: cari, saatIni: saatIni, sepi: sepi, idYoutube: idYoutube, mmss: mmss };
+    var api = { C: C, jendela: jendela, rms: rms, susun: susun, gabung: gabung, cari: cari, saatIni: saatIni, sepi: sepi, susunPCM: susunPCM, idYoutube: idYoutube, mmss: mmss };
     if (typeof module === 'object' && module.exports) { module.exports = api; }
     if (typeof document === 'undefined') return;
     root.TranskripLive = api;
@@ -160,120 +177,17 @@
         return {
             stop: function () { akhiri('stop'); },
             detik: function () { return n / sr; },
+            nomor: function () { return n; },
             sr: sr,
             pcm: function () { return ambil(0, n); },
             lepas: function () { chunks = []; n = 0; st = { frozen: [], upto: 0 }; }
         };
     }
 
-    async function tangkap(tabIni) {
-        var opsi = { video: true, audio: true, selfBrowserSurface: tabIni ? 'include' : 'exclude' };
-        if (tabIni) opsi.preferCurrentTab = true;
-        return navigator.mediaDevices.getDisplayMedia(opsi);
+    /* dialog resmi browser: pengguna memilih sendiri; tab ini disorot lebih dulu (preferCurrentTab) */
+    async function tangkap() {
+        return navigator.mediaDevices.getDisplayMedia({ video: true, audio: true, selfBrowserSurface: 'include', preferCurrentTab: true });
     }
     api.bisa = bisa; api.mulai = mulai; api.tangkap = tangkap;
 
-    /* ---------- tampilan ---------- */
-    function $(id) { return document.getElementById(id); }
-    var els = null, sesi = null, rekam = null, hasilSegs = null;
-    function nama(g) { var h = root.AyriTranskrip; return h && h.nama ? h.nama(g) : String(g.r) + g.k; }
-    function tampil(el, on) { if (el) el.hidden = !on; }
-    function pasang() {
-        els = { wrap: $('livewrap'), btn: $('livebtn'), panel: $('livep'), url: $('lvurl'), tampilV: $('lvtampil'), vid: $('lvvid'), mulai: $('lvmulai'), lain: $('lvlain'),
-            stat: $('lvstat'), now: $('lvn'), sub: $('lvs'), hist: $('lvh'), t: $('lvt'), stop: $('lvstop'), rapikan: $('lvr'), simpan: $('lvj'), tutup: $('lvx'), daftar: $('lvl'), msg: $('lvm'), drop: $('drop'), live: $('lvlive'), done: $('lvdone') };
-        if (!els.btn || !bisa()) return;
-        tampil(els.wrap, true);
-        els.btn.addEventListener('click', function () { buka(); });
-        els.tutup.addEventListener('click', tutup);
-        els.tampilV.addEventListener('click', tampilVideo);
-        els.url.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); tampilVideo(); } });
-        els.mulai.addEventListener('click', function () { jalan(true); });
-        els.lain.addEventListener('click', function () { jalan(false); });
-        els.stop.addEventListener('click', function () { if (rekam) rekam.stop(); });
-        els.rapikan.addEventListener('click', rapikan);
-        els.simpan.addEventListener('click', simpan);
-    }
-    function buka() { tampil(els.panel, true); tampil(els.wrap, false); tampil(els.drop, false); pesan(''); }
-    function tutup() {
-        if (rekam) { rekam.stop(); }
-        if (rekam) rekam.lepas(); rekam = null; hasilSegs = null;
-        els.vid.innerHTML = ''; tampil(els.vid, false);
-        tampil(els.panel, false); tampil(els.wrap, true); tampil(els.drop, true);
-        tampil(els.live, false); tampil(els.done, false); els.daftar.innerHTML = '';
-    }
-    function pesan(t) { els.msg.textContent = t || ''; }
-    function tampilVideo() {
-        var id = idYoutube(els.url.value);
-        if (!id) { pesan('Tautan YouTube tidak dikenali. Tempel alamat video, misalnya https://www.youtube.com/watch?v=…'); return; }
-        pesan('');
-        els.vid.innerHTML = '';
-        var f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?rel=0';
-        f.title = 'Video YouTube untuk dianalisis chord-nya'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
-        f.referrerPolicy = 'strict-origin-when-cross-origin'; f.setAttribute('loading', 'lazy');
-        els.vid.appendChild(f); tampil(els.vid, true);
-        els.mulai.disabled = false;
-    }
-    async function jalan(tabIni) {
-        pesan('');
-        if (tabIni && els.vid.hidden) { pesan('Tampilkan dulu videonya (tempel tautan YouTube), atau pilih "Bagikan tab lain".'); return; }
-        var stream;
-        try { stream = await tangkap(tabIni); }
-        catch (e) { pesan(e && e.name === 'NotAllowedError' ? 'Pembagian dibatalkan.' : 'Browser tidak bisa membagikan tab: ' + (e && e.message || e)); return; }
-        try {
-            if (rekam) rekam.lepas();
-            hasilSegs = null; els.daftar.innerHTML = ''; els.hist.innerHTML = ''; els.now.textContent = '–'; els.sub.textContent = 'Mendengarkan…';
-            tampil(els.done, false); tampil(els.live, true); els.stop.disabled = false;
-            rekam = await mulai(stream, {
-                status: function (t) { els.stat.textContent = t; },
-                waktu: function (d) { els.t.textContent = mmss(d); },
-                hasil: tampilkan,
-                galat: pesan,
-                selesai: usai
-            });
-        } catch (e) {
-            tampil(els.live, false);
-            pesan(e && e.message === 'tanpa-audio' ? 'Audionya tidak ikut terbagi. Ulangi, lalu centang "Bagikan audio tab" di dialog browser (pilih jenis Tab Chrome, bukan Layar atau Jendela).' : 'Gagal memulai: ' + (e && e.message || e));
-        }
-    }
-    function tampilkan(h) {
-        var semua = gabung(h.frozen, h.live), uniq = [], i;
-        for (i = Math.max(0, semua.length - 9); i < semua.length; i++) uniq.push(semua[i]);
-        els.hist.innerHTML = '';
-        uniq.forEach(function (g) { var s = document.createElement('span'); s.className = 'lv-c'; s.textContent = nama(g); els.hist.appendChild(s); });
-        if (h.hening) { els.now.textContent = '–'; els.sub.textContent = 'Tidak ada suara (video dijeda?)'; }
-        else if (h.now) { els.now.textContent = nama(h.now); els.sub.textContent = 'Tertinggal ±3–5 detik dari suara'; }
-        else { els.now.textContent = '–'; els.sub.textContent = 'Mendengarkan…'; }
-    }
-    function usai(alasan) {
-        tampil(els.live, false); tampil(els.done, true);
-        var d = rekam ? rekam.detik() : 0;
-        els.stat.textContent = '';
-        pesan(alasan === 'batas' ? 'Rekaman dihentikan di batas 10 menit.' : alasan === 'berhenti' ? 'Pembagian tab dihentikan.' : alasan === 'galat' ? 'Dihentikan karena galat.' : '');
-        els.rapikan.disabled = d < C.MIN; els.simpan.disabled = true;
-        $('lvdt').textContent = 'Terekam ' + mmss(d) + (d < C.MIN ? ' (terlalu singkat untuk dirapikan)' : '') + '. Suara hanya ada di memori halaman ini.';
-    }
-    async function rapikan() {
-        if (!rekam || !root.TranskripAI) return;
-        els.rapikan.disabled = true; pesan('Merapikan: analisis penuh…');
-        var y = rekam.pcm(), sr = rekam.sr, segs;
-        try { segs = await root.TranskripAI.chords([y], sr, function (p) { pesan('Merapikan: analisis penuh ' + Math.round(p * 100) + '%'); }); }
-        catch (e) { segs = null; }
-        y = null;
-        if (!segs || !segs.length) { pesan('Analisis penuh tidak berhasil (browser lama atau suara terlalu hening).'); els.rapikan.disabled = false; return; }
-        rekam.lepas(); /* suara dibuang setelah dianalisis */
-        hasilSegs = { segs: segs, durasi: segs[segs.length - 1].t1 };
-        els.daftar.innerHTML = '';
-        segs.forEach(function (g) { var li = document.createElement('li'); li.innerHTML = '<span class="lv-tm"></span><b></b>'; li.firstChild.textContent = mmss(g.t0); li.lastChild.textContent = nama(g); els.daftar.appendChild(li); });
-        els.simpan.disabled = false; els.rapikan.hidden = true;
-        $('lvdt').textContent = 'Selesai. Suara sudah dibuang dari memori; yang tersisa hanya daftar chord di bawah.';
-        pesan('');
-    }
-    function simpan() {
-        var h = root.AyriTranskrip; if (!hasilSegs || !h) return;
-        var data = { v: 1, name: 'Rekaman tab', duration: +hasilSegs.durasi.toFixed(2), segs: hasilSegs.segs.map(function (g) { return [g.r, h.ti(g.k), +g.t0.toFixed(2), +g.t1.toFixed(2)]; }) };
-        var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: 'application/json' }));
-        a.download = 'rekaman-tab-chord.json'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-    }
-    pasang();
 })(typeof window !== 'undefined' ? window : globalThis);
