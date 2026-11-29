@@ -2,6 +2,8 @@
 /* Tanggal selesai servis bisa dikoreksi pemilik (servis ulang): gratis titip dan garansi mulai lagi dari tanggal itu, ada catatan, dan ada pesan WA untuk pelanggan. */
 const test = require('node:test'), assert = require('node:assert/strict');
 const { bikinGitHub, siapkanRepo, bikinPerangkat, baca } = require('./helper');
+/* tanggal relatif terhadap hari ini (pesan WA memakai tanggal sekarang), supaya tes tidak basi */
+const geser = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); };
 
 async function mulai() {
     const gh = siapkanRepo(bikinGitHub(), {});
@@ -34,14 +36,15 @@ test('yang sudah kena biaya titip dihitung ulang dari tanggal baru', async () =>
 
 test('pesan WA tanggal baru: menyebut tanggal selesai, batas gratis titip dan batas garansi yang baru', async () => {
     const { L } = await mulai();
-    const s = servis({ tgl_selesai: '2026-11-13' });
+    const selesai = geser(-4), gratis = geser(10), garansi = geser(26), lama = geser(-2);
+    const s = servis({ tgl_selesai: selesai, tgl_masuk: geser(-20), pengingat: [lama] });
     const m = L.pesan.tglBaru(s);
     assert.match(m, /Halo Kak Budi/);
-    assert.ok(m.includes('selesai pada *' + L.tgl('2026-11-13') + '*'), m);
-    assert.ok(m.includes('Gratis dititipkan sampai *' + L.tgl('2026-11-27') + '*'), m);
-    assert.ok(m.includes(L.tgl('2026-12-13')), 'batas garansi');
+    assert.ok(m.includes('selesai pada *' + L.tgl(selesai) + '*'), m);
+    assert.ok(m.includes('Gratis dititipkan sampai *' + L.tgl(gratis) + '*'), m);
+    assert.ok(m.includes(L.tgl(garansi)), 'batas garansi');
     assert.match(m, /tidak berlaku lagi/);
-    assert.ok(!m.includes(L.tgl('2026-11-19')), 'tanggal lama tidak disebut');
+    assert.ok(!m.includes(L.tgl(lama)), 'tanggal lama tidak disebut');
 });
 
 test('admin: kolom Tanggal selesai hanya untuk pemilik, dibatasi, dicatat, dan ada tombol kabar WA', () => {
