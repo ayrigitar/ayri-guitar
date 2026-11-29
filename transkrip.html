@@ -151,6 +151,27 @@
         <h1 class="sr-only">Transkrip Chord Otomatis dari Lagu</h1>
         <label class="drop" id="drop" for="file"><span class="drop__icon" aria-hidden="true"><svg class="ic"><use href="#i-music"/></svg></span><b>Pilih file lagu</b><span>MP3, M4A, WAV. Dianalisis di perangkat Anda, tidak diunggah.<br>Atau seret file ke sini.</span></label>
         <input type="file" id="file" accept="audio/*,.json,application/json" hidden>
+        <div class="lv-wrap" id="livewrap" hidden><button type="button" class="chip" id="livebtn">Chord live dari video atau tab (PC)</button></div>
+        <section class="t-card lv" id="livep" hidden aria-labelledby="lvh2">
+            <div class="lv-top"><h2 id="lvh2">Chord live dari video</h2><button type="button" class="chip" id="lvx">Tutup</button></div>
+            <p class="hint">Tempel tautan YouTube, putar videonya di sini, lalu tekan <b>Mulai tangkap audio</b>. Di dialog browser, pilih <b>tab ini</b> dan pastikan <b>Bagikan audio tab</b> tercentang. Chord muncul sambil lagu berjalan, tertinggal sekitar 3&ndash;5 detik.</p>
+            <div class="pg-row"><input id="lvurl" class="srch" type="url" inputmode="url" autocomplete="off" style="flex:1;min-width:0" placeholder="Tempel tautan YouTube" aria-label="Tautan video YouTube"><button type="button" class="chip" id="lvtampil">Tampilkan video</button></div>
+            <div class="lv-vid" id="lvvid" hidden></div>
+            <div class="pg-row"><button type="button" class="t-btn" id="lvmulai" style="min-height:46px;font-size:1rem" disabled>Mulai tangkap audio</button><button type="button" class="chip" id="lvlain" title="Bagikan tab YouTube yang terbuka di tempat lain">Bagikan tab lain</button></div>
+            <div id="lvlive" hidden>
+                <div class="lv-now"><div class="tr-cn" id="lvn">&ndash;</div><div class="hint" id="lvs"></div></div>
+                <div class="lv-h" id="lvh" aria-label="Chord terakhir"></div>
+                <div class="pg-row"><span class="lv-t" id="lvt">0:00</span><button type="button" class="chip" id="lvstop">Berhenti</button></div>
+                <p class="hint" id="lvstat" role="status"></p>
+            </div>
+            <div id="lvdone" hidden>
+                <p class="hint" id="lvdt"></p>
+                <div class="pg-row"><button type="button" class="t-btn" id="lvr" style="min-height:46px;font-size:1rem">Rapikan (analisis penuh)</button><button type="button" class="chip" id="lvj" disabled>Simpan chord (.json)</button></div>
+                <ol class="lv-l" id="lvl"></ol>
+            </div>
+            <p class="hint" id="lvm" role="status"></p>
+            <p class="hint">Untuk latihan pribadi. Suara dianalisis di perangkat Anda, tidak diunggah dan tidak disimpan ke berkas; hanya daftar chord yang bisa disimpan. Patuhi aturan YouTube dan hak cipta lagunya.</p>
+        </section>
         <div class="prgb" id="prog" hidden><div class="prgt"><div id="bar"></div></div><span id="ptxt"></span></div>
         <div class="tapp" id="app" hidden>
             <audio id="au" preload="auto"></audio>
@@ -250,6 +271,9 @@
         <h2>Chord-nya salah?</h2>
         <p class="t-help">Tekan <b>&#9998; Edit chord</b> di bawah chord besar. Untuk chord yang sedang tampil Anda bisa <b>Ganti</b> (pilih nada dan jenis lain), <b>Tambah</b> chord baru mulai dari posisi lagu sekarang, atau <b>Hapus</b> (waktunya digabung ke chord sebelumnya). Tip: jeda lagu tepat di tempat chord seharusnya berganti, lalu pakai Tambah.</p>
         <p class="t-help">Semua edit <b>tersimpan otomatis</b> untuk lagu itu di browser ini, dan dipakai lagi saat lagu yang sama dibuka. Salah edit? Tekan <b>&#8630;</b> (urungkan) atau <b>&#8631;</b> (ulangi), atau Ctrl+Z / Ctrl+Y. <b>Kembalikan semua ke awal</b> (di panel Edit chord dan di daftar chord) menghapus semua edit lagu itu, dengan peringatan dulu.</p>
+        <h2>Chord live dari video atau tab (PC)</h2>
+        <p class="t-help">Di Chrome atau Edge di komputer, tekan <b>Chord live dari video atau tab</b>. Tempel tautan YouTube, tekan <b>Tampilkan video</b>, lalu <b>Mulai tangkap audio</b>. Di dialog browser pilih <b>tab ini</b> dan centang <b>Bagikan audio tab</b> (pilihan Layar atau Jendela tidak membawa suara). Chord muncul sambil video diputar, tertinggal sekitar 3&ndash;5 detik karena jaringan perlu mendengar sedikit konteks. Putar video dengan kecepatan biasa dan hindari iklan: suara iklan ikut terbaca. Saat video dijeda, chord menampilkan tanda &ndash;.</p>
+        <p class="t-help">Tombol <b>Rapikan</b> menganalisis seluruh rekaman dengan cara yang sama seperti file lagu (lebih akurat dari tampilan live), lalu suaranya dibuang dari memori. Hasilnya berupa daftar chord yang bisa disimpan (.json) dan dimuat lagi bersama file audio yang Anda miliki. Suara tidak diputar ulang, tidak diunggah, dan tidak disimpan. Fitur ini untuk latihan pribadi; patuhi aturan YouTube dan hak cipta lagunya. Tidak tersedia di HP: browser HP tidak mengizinkan halaman mengambil suara tab.</p>
         <h2>Klik sebelum mulai dan tempo</h2>
         <p class="t-help"><b>Klik sebelum mulai</b>: saat menekan Putar, metronom berbunyi 2 atau 4 kali dulu supaya Anda siap di ketukan pertama. Angka di sebelahnya adalah <b>tempo lagu dalam BPM</b> (ketukan per menit), terisi otomatis dari lagu dan menentukan kecepatan klik. Bila kliknya terasa dua kali terlalu cepat, tekan <b>&frac12;</b>.</p>
         <a class="t-cta" href="index.html#harga"><strong>Butuh gitar yang enak dimainkan?</strong><br>Lihat estimasi biaya setup &amp; servis di Toko Gitar AYRI Bogor &rarr;</a>
@@ -258,6 +282,7 @@
     <script src="chord-engine.js"></script>
     <script src="transkrip-ai/chordnet.js" defer></script>
     <script src="transkrip-ai/nn.js" defer></script>
+    <script src="transkrip-live.js" defer></script>
     <script>
 (function () {
     var $ = function (i) { return document.getElementById(i); };
@@ -339,6 +364,8 @@
         if (st.level === 'asli' && typeof s.q === 'string') return disp(nm(r, bunyi) + s.q + (s.bass >= 0 ? '/' + nm((s.bass - sh + 12) % 12, bunyi) : ''));
         return disp(nm(r, bunyi) + TYPES[lvTi(s)].s);
     }
+    /* dipakai transkrip-live.js: nama chord sesuai pengaturan kapo/tingkat/ejaan, dan nomor jenis untuk berkas .json */
+    window.AyriTranskrip = { nama: function (g) { return cname({ r: g.r, ti: tIdx(g.k) }); }, ti: function (k) { return tIdx(k); } };
     /* ---------- analisis ---------- */
     function makeFFT(N) {
         var rev = new Uint16Array(N), cs = new Float64Array(N / 2), sn = new Float64Array(N / 2), bits = Math.log2(N), i, b, r, x;
