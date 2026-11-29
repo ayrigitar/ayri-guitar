@@ -79,7 +79,7 @@ test('susunPCM: buang bagian sebelum video mulai dan tiap henti, dan potong ikla
 
 test('halaman: panel YouTube terpasang, jendela video, pemutar menggantikan <audio>, dan suara tidak disambung ke speaker', () => {
     const html = baca('transkrip.html'), js = baca('transkrip-live.js'), yt = baca('transkrip-yt.js'), wk = baca('transkrip-live-worklet.js');
-    for (const id of ['livewrap', 'livebtn', 'livep', 'lvurl', 'lvmulai', 'lvulang', 'lvlive', 'lvt', 'lvbar', 'lvstop', 'lvbatal', 'lvstat', 'lvm', 'lvx'])
+    for (const id of ['livewrap', 'livebtn', 'livep', 'lvurl', 'lvmulai', 'lvulang', 'lvm', 'lvx', 'lvbrowser', 'ytlain'])
         assert.ok(html.includes('id="' + id + '"'), id);
     assert.ok(html.indexOf('transkrip-ai/nn.js') < html.indexOf('transkrip-live.js') && html.indexOf('transkrip-live.js') < html.indexOf('transkrip-yt.js'), 'urutan skrip');
     assert.match(html, /window\.AyriTranskrip = /);

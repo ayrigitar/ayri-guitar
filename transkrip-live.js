@@ -188,6 +188,8 @@
     async function tangkap() {
         return navigator.mediaDevices.getDisplayMedia({ video: true, audio: true, selfBrowserSurface: 'include', preferCurrentTab: true });
     }
-    api.bisa = bisa; api.mulai = mulai; api.tangkap = tangkap;
+    /* tombol YouTube tampil di komputer; browser yang tidak bisa membagikan suara tab mendapat penjelasan di panel (transkrip-yt.js) */
+    function bisaTampil() { return !!(root.Worker && root.WebAssembly && root.ChordNet && !/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)); }
+    api.bisa = bisa; api.bisaTampil = bisaTampil; api.mulai = mulai; api.tangkap = tangkap;
 
 })(typeof window !== 'undefined' ? window : globalThis);
