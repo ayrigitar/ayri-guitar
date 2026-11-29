@@ -166,7 +166,8 @@
         ulangDicek(); return true;
     }
 
-    function modeDipilih() { var el = document.querySelector('input[name="lvsuara"]:checked'); return el ? el.value : 'ya'; } /* ya | senyap | jendela */
+    /* jendela (Live) | senyap. 'ya' (tab ini terdengar) hanya dipakai bila browser tidak bisa membuat tab senyap */
+    function modeDipilih() { if (!TL.bisaSenyap()) return 'ya'; var el = document.querySelector('input[name="lvsuara"]:checked'); return el ? el.value : 'jendela'; }
     function senyapDipilih() { return modeDipilih() === 'senyap'; }
     /* tab ini sedang tidak dilihat saat chord siap: judul tab berubah dan (bila diizinkan) notifikasi */
     function kabari(judul) {
@@ -352,7 +353,7 @@
         [].forEach.call(document.querySelectorAll('input[name="lvsuara"]'), function (r) { r.addEventListener('change', function () { try { localStorage.setItem('ayri-yt-suara', modeDipilih()); } catch (e) {} if (modeDipilih() !== 'jendela') tutupJendela(); }); });
         els.bagi.addEventListener('click', bagikanJendela);
         /* browser tanpa dukungan senyap (suppressLocalAudioPlayback): pilihan itu disembunyikan */
-        if (!TL.bisaSenyap()) { ['senyap', 'jendela'].forEach(function (v) { var rs = document.querySelector('input[name="lvsuara"][value="' + v + '"]'); if (rs) rs.closest('label').hidden = true; }); var ry = document.querySelector('input[name="lvsuara"][value="ya"]'); if (ry) ry.checked = true; }
+        if (!TL.bisaSenyap()) { var fs = document.querySelector('.lv-laju'); if (fs) fs.hidden = true; }
         els.btn.addEventListener('click', bukaPanel);
         els.tutup.addEventListener('click', function () { if (!sibuk) tutupJendela(); keadaan(player ? 'app' : 'awal'); });
         els.url.addEventListener('input', function () { if (!sibuk) tutupJendela(); ulangDicek(); });

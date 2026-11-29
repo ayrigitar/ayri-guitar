@@ -931,6 +931,7 @@ main.app.fit3 .t-string { min-height: 38px; }
 .lv-laju { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .9rem; }
 .lv-laju label { display: inline-flex; gap: 6px; align-items: baseline; cursor: pointer; }
 .lv-laju input { accent-color: var(--accent); }
+.lv-laju[hidden] { display: none; }
 .yt-pop { position: fixed; right: 16px; bottom: 16px; width: 380px; height: 268px; min-width: 240px; min-height: 170px; max-width: calc(100vw - 16px); max-height: calc(100vh - 16px); z-index: 70; display: flex; flex-direction: column; border-radius: 12px; overflow: hidden; resize: both; background: #000; box-shadow: 0 12px 36px rgba(0, 0, 0, .45); border: 1px solid rgba(255, 255, 255, .14); }
 .yt-pop[hidden] { display: none; }
 .yt-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 30px; padding: 0 6px 0 12px; background: #1d1713; color: #f3ead9; font-size: .8rem; cursor: grab; user-select: none; touch-action: none; }

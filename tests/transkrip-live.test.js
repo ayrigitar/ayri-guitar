@@ -93,7 +93,8 @@ test('halaman: panel YouTube terpasang, jendela video, pemutar menggantikan <aud
     assert.ok(!/fetch\(/.test(yt) && !/XMLHttpRequest|sendBeacon/.test(js + yt), 'tidak ada pengiriman data');
     assert.match(yt, /youtube-nocookie\.com/);
     assert.match(html, /name="lvsuara" value="senyap"/, 'pilihan tanpa suara');
-    assert.match(html, /name="lvsuara" value="jendela"/, 'pilihan jendela terpisah');
+    assert.match(html, /name="lvsuara" value="jendela" checked/, 'Live (jendela terpisah) jadi bawaan');
+    assert.equal((html.match(/name="lvsuara"/g) || []).length, 2, 'hanya dua pilihan: Live dan Senyap');
     const an = baca('transkrip-analis.html');
     assert.match(an, /e\.origin !== location\.origin \|\| e\.source !== op/, 'jendela analisis hanya menurut halaman pembukanya');
     assert.match(an, /postMessage\(o, location\.origin\)/, 'pesan hanya ke asal yang sama');
