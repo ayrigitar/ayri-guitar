@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>AYRI Analisis</title>
+    <!-- Jendela kecil untuk transkrip.html (mode "Jendela terpisah"): video diputar di sini dan suaranya dibagikan ke halaman Transkrip
+         (dibuat senyap oleh browser), sementara video di halaman Transkrip bebas diputar dan terdengar seperti biasa. -->
+    <style>
+        :root { color-scheme: dark; }
+        * { box-sizing: border-box; }
+        html, body { margin: 0; height: 100%; background: #15100c; color: #f3ead9; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+        body { display: flex; flex-direction: column; }
+        .bar { display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 8px 12px; background: #1d1713; }
+        .bar b { color: #e2b055; }
+        #st { font-variant-numeric: tabular-nums; opacity: .85; }
+        #v { position: relative; flex: 1; min-height: 0; background: #000; }
+        #v iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        #go { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); z-index: 2; padding: 12px 22px; border: 0; border-radius: 999px; background: #e2b055; color: #15100c; font: 700 1rem system-ui, sans-serif; cursor: pointer; }
+        #go[hidden] { display: none; }
+        .cat { margin: 0; padding: 8px 12px; font-size: .8rem; opacity: .8; }
+    </style>
+</head>
+<body>
+    <div class="bar"><b>AYRI Analisis</b><span id="st" role="status">Memuat video…</span></div>
+    <div id="v"><div id="yt"></div><button type="button" id="go" hidden>&#9654; Mulai analisis</button></div>
+    <p class="cat">Jendela ini dipakai halaman Transkrip untuk menganalisis chord. Jangan ditutup sampai selesai; boleh di-minimize. Setelah dibagikan, suaranya tidak keluar dari speaker.</p>
+    <script>
+(function () {
+    'use strict';
+    var $ = function (i) { return document.getElementById(i); };
+    var m = (new URLSearchParams(location.search).get('v') || '').match(/^[\w-]{11}$/), id = m && m[0], p = null;
+    /* biasanya jendela pop-up (opener); bila dibuka dalam bingkai di halaman yang sama asalnya, induknya yang dipakai */
+    var op = window.opener || (window.parent !== window ? window.parent : null);
+    function st(t) { $('st').textContent = t; }
+    function kirim(o) { o.ayri = 'analis'; try { if (op && !op.closed) op.postMessage(o, location.origin); } catch (e) {} }
+    if (!id || !op) { st(!id ? 'Tautan video tidak valid.' : 'Buka lewat halaman Transkrip.'); return; }
+    window.onYouTubeIframeAPIReady = function () {
+        p = new YT.Player('yt', {
+            videoId: id, host: 'https://www.youtube-nocookie.com',
+            playerVars: { rel: 0, playsinline: 1, origin: location.origin },
+            events: {
+                onReady: function () {
+                    var j = ''; try { j = (p.getVideoData() || {}).title || ''; } catch (e) {}
+                    if (j) document.title = 'AYRI Analisis · ' + j;
+                    st('Siap. Bagikan jendela ini dari halaman Transkrip.');
+                    kirim({ ev: 'siap', dur: p.getDuration() || 0, judul: j });
+                },
+                onStateChange: function (e) {
+                    kirim({ ev: 'state', s: e.data });
+                    if (e.data === 1) { $('go').hidden = true; st('Menganalisis…'); }
+                    else if (e.data === 0) st('Selesai. Jendela ini akan ditutup.');
+                },
+                onError: function (e) { kirim({ ev: 'galat', c: e.data }); st('Video tidak bisa diputar (kode ' + e.data + ').'); }
+            }
+        });
+    };
+    var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = function () { st('Pemutar YouTube tidak bisa dimuat.'); kirim({ ev: 'galat', c: -1 }); };
+    document.head.appendChild(s);
+    function mulai() {
+        if (!p) return;
+        try { p.seekTo(0, true); p.setPlaybackRate(1); p.unMute(); p.setVolume(100); p.playVideo(); } catch (e) {}
+        /* browser menahan putar otomatis: minta satu klik di jendela ini */
+        setTimeout(function () { var s2 = -1; try { s2 = p.getPlayerState(); } catch (e) {} if (s2 !== 1 && s2 !== 3) { $('go').hidden = false; st('Klik "Mulai analisis".'); } }, 2500);
+    }
+    $('go').addEventListener('click', function () { $('go').hidden = true; try { p.playVideo(); } catch (e) {} });
+    window.addEventListener('message', function (e) {
+        if (e.origin !== location.origin || e.source !== op || !e.data) return;
+        if (e.data.cmd === 'mulai') mulai();
+        else if (e.data.cmd === 'tutup') window.close();
+    });
+    window.addEventListener('pagehide', function () { kirim({ ev: 'tutup' }); });
+})();
+    </script>
+</body>
+</html>
