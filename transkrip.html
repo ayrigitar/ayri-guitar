@@ -939,7 +939,27 @@
         $('nd').innerHTML = nx && voic(nx) ? diagram(voic(nx), { mini: true }) : '';
     }
     /* daftar chord: 3 kolom x 3 baris terlihat; baris chord yang berbunyi selalu di tengah dan baris bergulir satu per tiga chord (seperti di aplikasi) */
-    function ukurBaris() { var sh = $('sheet'), t = sh.clientHeight; if (t > 0) sh.style.setProperty('--baris', Math.max(96, Math.floor((t - 32) / 3)) + 'px'); }
+    /* ukuran nama di balok garis waktu: yang terbesar dari tiga ukuran tetap yang muat (diukur), bukan sembarang ukuran 11-26,
+       jadi balok-balok memakai ukuran yang sama; [batas] dari tinggi kanvas */
+    function ukuranBalok(g, name, ruang, batas) {
+        var z = [26, 18, 13], i;
+        for (i = 0; i < z.length; i++) {
+            if (z[i] > batas) continue;
+            g.font = '700 ' + z[i] + 'px ui-sans-serif,system-ui,sans-serif';
+            if (g.measureText(name).width <= ruang) return z[i];
+        }
+        return Math.min(13, batas);
+    }
+    function ukurBaris() { var sh = $('sheet'), t = sh.clientHeight; if (t > 0) sh.style.setProperty('--baris', Math.max(96, Math.floor((t - 32) / 3)) + 'px'); ukurNama(); }
+    /* satu ukuran nama chord untuk semua sel: sebesar yang muat untuk nama terpanjang lagu ini di samping waktunya
+       (seperti di aplikasi), jadi tidak ada nama yang terpotong "F#m7…" dan waktu tidak turun ke baris kedua */
+    function ukurNama() {
+        var sh = $('sheet'), hs = sh.querySelectorAll('.sc-h'), k = 1;
+        sh.style.removeProperty('--nama');
+        if (!hs.length || !sh.clientWidth) return;
+        [].forEach.call(hs, function (h) { var b = h.firstChild, s = h.lastChild, room = h.clientWidth - s.offsetWidth - 6; if (room > 0 && b.scrollWidth > room) k = Math.min(k, room / b.scrollWidth); });
+        if (k < 1) sh.style.setProperty('--nama', Math.max(0.7, 1.15 * k * 0.97).toFixed(3) + 'rem');
+    }
     function gulirBaris(i) {
         var sh = $('sheet'), ch = sh.children, a = ch[Math.floor(i / 3) * 3]; if (!a) return;
         sh.scrollTop = a.offsetTop - (sh.clientHeight - a.offsetHeight) / 2;
@@ -971,7 +991,7 @@
         g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.textBaseline = 'middle';
         segs.forEach(function (sg) {
             var x0 = ph + (sg.t0 - now) * pps, x1 = ph + (sg.t1 - now) * pps; if (x1 < -10 || x0 > W) return;
-            var on = sg.t0 <= now && now < sg.t1, past = sg.t1 <= now, w = Math.max(6, x1 - x0 - 2 * pad), name = cname(sg), fs = Math.min(26, Math.max(11, w / (name.length * 0.62)), (H - 10) * (shape ? 0.48 : 0.62));
+            var on = sg.t0 <= now && now < sg.t1, past = sg.t1 <= now, w = Math.max(6, x1 - x0 - 2 * pad), name = cname(sg), fs = ukuranBalok(g, name, w - 16, (H - 10) * (shape ? 0.48 : 0.62));
             g.globalAlpha = past ? 0.45 : 1; g.fillStyle = on ? C.acc : C.card; g.strokeStyle = on ? C.acc : C.edge; g.lineWidth = 2;
             g.beginPath(); if (g.roundRect) g.roundRect(x0 + pad, 5, w, H - 10, 10); else g.rect(x0 + pad, 5, w, H - 10); g.fill(); g.stroke();
             if (on) { var pr = Math.min(1, (now - sg.t0) / Math.max(0.1, sg.t1 - sg.t0)); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(x0 + pad + 8, H - 12, Math.max(0, (w - 16) * pr), 3); }
