@@ -288,6 +288,7 @@
     <script>
 (function () {
     var $ = function (i) { return document.getElementById(i); };
+    var asal = 'file'; /* file | live (video masih didengar) | simpan (video dari hasil tersimpan) */
     var ana = null, akey = null, st = { level: 'asli', eja: 'kres', inst: 'gtr', capo: 0, rate: 1, count: 0, bpm: 90, a: null, b: null, loop: false, sel: -1 };
     try { var sv = JSON.parse(localStorage.getItem('ayri-trans') || '{}'); ['inst', 'capo', 'rate', 'count', 'bpm', 'level', 'eja'].forEach(function (k) { if (sv[k] !== undefined) st[k] = sv[k]; }); } catch (e) {}
     if (st.level === 'rinci' || ['asli', 'sedang', 'mudah'].indexOf(st.level) < 0) st.level = 'asli';
@@ -1189,32 +1190,37 @@
         if (/\.json$/i.test(file.name)) { try { pending = hasilSah(JSON.parse(await file.text())); $('ptxt').textContent = 'Hasil tersimpan dimuat. Sekarang pilih file audio yang sama.'; $('prog').hidden = false; $('bar').style.width = '100%'; } catch (e) { alert('File hasil tidak valid.'); } return; }
         au.lepas(); fname = file.name.replace(/\.[^.]+$/, ''); $('app').hidden = true; if (objUrl) URL.revokeObjectURL(objUrl); objUrl = URL.createObjectURL(file); au.src = objUrl;
         try {
-            ana = null; akey = null; tempo = 0; chartOn = false; if (pending && pending.segs) { segs = pending.segs.map(function (a) { var g = { r: a[0], ti: a[1], t0: a[2], t1: a[3] }; if (typeof a[4] === 'string') { g.q = a[4]; g.bass = a[5] === undefined ? -1 : a[5]; } return g; }); tempo = pending.bpm || 0; if (tempo) { st.bpm = tempo; save(); } dur = pending.duration || 0; pending = null; await new Promise(function (r) { if (au.readyState > 0) r(); else au.addEventListener('loadedmetadata', r, { once: true }); }); dur = au.duration || dur; }
+            asal = 'file'; ana = null; akey = null; tempo = 0; chartOn = false; if (pending && pending.segs) { segs = pending.segs.map(function (a) { var g = { r: a[0], ti: a[1], t0: a[2], t1: a[3] }; if (typeof a[4] === 'string') { g.q = a[4]; g.bass = a[5] === undefined ? -1 : a[5]; } return g; }); tempo = pending.bpm || 0; if (tempo) { st.bpm = tempo; save(); } dur = pending.duration || 0; pending = null; await new Promise(function (r) { if (au.readyState > 0) r(); else au.addEventListener('loadedmetadata', r, { once: true }); }); dur = au.duration || dur; }
             else { var abuf = await file.arrayBuffer(), gt = guessTitle(file.name, abuf); $('chq').value = gt; if (gt) fname = gt; ana = await analyze(abuf); try { chartText = localStorage.getItem(chartKey()) || ''; } catch (e) { chartText = ''; } chartOn = !!chartText; $('chart').value = chartText; $('chmsg').textContent = ''; rebuild(); if (ana.bt && ana.bt.conf >= BEAT_CONF) { tempo = Math.round(ana.bt.bpm); st.bpm = Math.max(40, Math.min(220, tempo)); save(); } }
         } catch (e) { $('ptxt').textContent = e && e.batas ? e.message : 'Gagal membaca/menganalisis file ini. Coba format lain (MP3, M4A, WAV) atau file yang lebih pendek.'; $('drop').hidden = false; return; }
         tampilApp();
     }
     /* sumber lain (video YouTube di transkrip-yt.js): hasil analisis dari suara di memori, atau hasil tersimpan */
     async function bukaPCM(pcm, sr, judul, durasi) {
-        fname = judul; $('app').hidden = true; ana = null; akey = null; tempo = 0; chartOn = false; pending = null; $('chq').value = judul;
+        fname = judul; $('app').hidden = true; ana = null; akey = null; tempo = 0; chartOn = false; pending = null; $('chq').value = judul; asal = 'file';
         ana = await analyzeBuf([pcm], sr, pcm.length, durasi);
         try { chartText = localStorage.getItem(chartKey()) || ''; } catch (e) { chartText = ''; } chartOn = !!chartText; $('chart').value = chartText; $('chmsg').textContent = ''; rebuild();
         if (ana.bt && ana.bt.conf >= BEAT_CONF) { tempo = Math.round(ana.bt.bpm); st.bpm = Math.max(40, Math.min(220, tempo)); save(); }
         dur = durasi; tampilApp();
     }
-    function bukaTersimpan(j, judul) {
+    /* [a]: data suara analisis video ini (disimpan transkrip-yt.js), supaya chart tetap bisa disinkronkan; tanpa itu hanya chord tersimpan */
+    function bukaTersimpan(j, judul, a) {
         var p = hasilSah(j);
         fname = judul; $('app').hidden = true; ana = null; akey = null; tempo = 0; chartOn = false; $('chq').value = judul;
         segs = p.segs.map(function (a) { var g = { r: a[0], ti: a[1], t0: a[2], t1: a[3] }; if (typeof a[4] === 'string') { g.q = a[4]; g.bass = a[5] === undefined ? -1 : a[5]; } return g; });
         tempo = p.bpm || 0; if (tempo) { st.bpm = tempo; save(); } dur = au.duration || p.duration;
+        asal = a ? 'file' : 'simpan'; ana = a || null;
+        try { chartText = localStorage.getItem(chartKey()) || ''; } catch (e) { chartText = ''; } $('chart').value = chartText; $('chmsg').textContent = '';
+        /* chart yang pernah disinkronkan dipakai lagi, seperti saat lagu baru dianalisis */
+        if (ana && chartText) { chartOn = true; rebuild(); }
         tampilApp();
     }
     function hasilKini() { return { v: 1, name: fname, duration: dur, bpm: tempo || undefined, segs: segs.map(function (s) { var a = [s.r, s.ti, +s.t0.toFixed(2), +s.t1.toFixed(2)]; if (typeof s.q === 'string') a.push(s.q, s.bass); return a; }) }; }
     var AT = window.AyriTranskrip;
     AT.pakaiPemutar = function (b) { au.pasang(b); }; AT.lepasPemutar = function () { au.lepas(); };
-    AT.bukaPCM = bukaPCM; AT.bukaTersimpan = bukaTersimpan; AT.hasil = hasilKini;
+    AT.bukaPCM = bukaPCM; AT.bukaTersimpan = bukaTersimpan; AT.hasil = hasilKini; AT.analisis = function () { return ana; };
     /* tampilan transkrip dibuka sejak video mulai dianalisis; chord terisi sedikit demi sedikit */
-    AT.mulaiLive = function (judul, durasi) { fname = judul; ana = null; akey = null; tempo = 0; chartOn = false; pending = null; segs = []; dur = durasi; $('chq').value = judul; tampilApp(); };
+    AT.mulaiLive = function (judul, durasi) { asal = 'live'; fname = judul; ana = null; akey = null; tempo = 0; chartOn = false; pending = null; segs = []; dur = durasi; $('chq').value = judul; tampilApp(); };
     AT.isiLive = function (list) { segs = list.map(function (g) { return { r: g.r, ti: tIdx(g.k), t0: g.t0, t1: g.t1 }; }); sheet(); mark(au.currentTime, true); };
     AT.catat = function (t, ms) { note(t, ms); };
     AT.lanjutkan = function () { $('seek').value = au.currentTime; mark(au.currentTime, true); goUi(); };
@@ -1410,7 +1416,7 @@
     function afterRebuild() { st.sel = -1; $('edit').hidden = true; st.a = st.b = null; st.loop = false; loopUi(); titleUi(); chips(); sheet(); }
     $('chgo').addEventListener('click', function () {
         var msg = $('chmsg');
-        if (!ana) { msg.textContent = 'Chart hanya bisa dicocokkan setelah lagu dianalisis di sesi ini. Pilih file audio langsung (bukan file .json).'; return; }
+        if (!ana) { msg.textContent = tanpaSuara(); return; }
         var txt = $('chart').value, items = parseChart(txt);
         if (items.length < 2) { msg.textContent = 'Belum ada baris chord yang terbaca. Tulis chord dipisah spasi, misalnya "D Bm G A".'; return; }
         if (!confirmReplaceEdits()) return;
@@ -1434,8 +1440,14 @@
         if (!txt || parseChart(txt).length < 2) { msg.textContent = 'Isi clipboard belum berisi baris chord yang terbaca. Salin chart-nya dulu (baris chord dan liriknya boleh ikut).'; return; }
         $('chart').value = txt; $('chgo').click();
     });
+    /* chart dicocokkan ke suara lagu; pesan bila data suaranya belum atau tidak ada */
+    function tanpaSuara() {
+        if (asal === 'live') return 'Chart bisa disinkronkan setelah video selesai didengar sampai akhir. Tunggu sebentar, lalu tekan "Sinkronkan ke lagu" lagi (chart yang sudah ditempel tetap ada).';
+        if (asal === 'simpan') return 'Video ini dibuka dari hasil tersimpan versi lama, tanpa data suara untuk mencocokkan chart. Tempel tautannya lagi di panel YouTube dan tekan "Analisis ulang" sekali; sesudah itu chart bisa disinkronkan, juga saat video ini dibuka lagi nanti.';
+        return 'Chart hanya bisa dicocokkan setelah lagu dianalisis di sesi ini. Pilih file audio langsung (bukan file .json).';
+    }
     $('chclr').addEventListener('click', function () {
-        if (!ana) return; if (!confirmReplaceEdits()) return; chartOn = false; try { localStorage.removeItem(chartKey()); } catch (e) {}
+        if (!ana) { $('chmsg').textContent = tanpaSuara(); return; } if (!confirmReplaceEdits()) return; chartOn = false; try { localStorage.removeItem(chartKey()); } catch (e) {}
         rebuild(); afterRebuild(); try { localStorage.removeItem(editKey()); } catch (e) {} startHistory(false); $('chmsg').textContent = 'Kembali memakai deteksi otomatis.';
     });
     $('prn').addEventListener('click', function () {

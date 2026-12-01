@@ -126,7 +126,42 @@
     /* ---------- hasil tersimpan ---------- */
     function kunci(id) { return 'ayri-yt:' + id; }
     function ambil(id) { try { var j = JSON.parse(localStorage.getItem(kunci(id)) || 'null'); return j && Array.isArray(j.segs) && j.segs.length ? j : null; } catch (e) { return null; } }
-    function simpan(id) { try { localStorage.setItem(kunci(id), JSON.stringify(AT.hasil())); } catch (e) {} }
+    function simpan(id) { try { localStorage.setItem(kunci(id), JSON.stringify(AT.hasil())); } catch (e) {} simpanSuara(id, AT.analisis()); }
+    /* data suara hasil analisis (kroma per bingkai, ketukan; bukan rekamannya) di IndexedDB, supaya chart tempelan tetap bisa
+       disinkronkan saat video dibuka lagi. Paling banyak SUARA_MAX video; yang paling lama dibuka dibuang. Tidak ada yang diunggah. */
+    var SUARA_MAX = 20;
+    function dbSuara() {
+        return new Promise(function (ok, gagal) {
+            if (!window.indexedDB) { gagal(new Error('tanpa IndexedDB')); return; }
+            var r = indexedDB.open('ayri-transkrip', 1);
+            r.onupgradeneeded = function () { r.result.createObjectStore('suara'); };
+            r.onsuccess = function () { ok(r.result); }; r.onerror = function () { gagal(r.error); };
+        });
+    }
+    function simpanSuara(id, ana) {
+        if (!ana) return Promise.resolve();
+        return dbSuara().then(function (db) {
+            return new Promise(function (ok) {
+                var tx = db.transaction('suara', 'readwrite'), os = tx.objectStore('suara');
+                os.put({ t: Date.now(), ana: ana }, id);
+                var semua = [];
+                os.openCursor().onsuccess = function (e) {
+                    var c = e.target.result; if (c) { semua.push({ k: c.key, t: c.value.t || 0 }); c.continue(); return; }
+                    semua.sort(function (a, b) { return b.t - a.t; }).slice(SUARA_MAX).forEach(function (x) { os.delete(x.k); });
+                };
+                tx.oncomplete = tx.onerror = tx.onabort = function () { db.close(); ok(); };
+            });
+        }).catch(function () {});
+    }
+    function muatSuara(id) {
+        return dbSuara().then(function (db) {
+            return new Promise(function (ok) {
+                var tx = db.transaction('suara', 'readwrite'), os = tx.objectStore('suara'), q = os.get(id), v = null;
+                q.onsuccess = function () { v = q.result || null; if (v) { v.t = Date.now(); os.put(v, id); } };
+                tx.oncomplete = tx.onerror = tx.onabort = function () { db.close(); ok(v && v.ana || null); };
+            });
+        }).catch(function () { return null; });
+    }
 
     /* ---------- keadaan halaman ----------
        awal  : kotak "Pilih file lagu" + tombol YouTube
@@ -164,7 +199,8 @@
             AT.lepasPemutar();
             player = await bikinPemutar(id);
             var be = Backend(player); hand = { state: be.state, error: function (code) { catatan(galatVideo(code)); } };
-            AT.pakaiPemutar(be); AT.bukaTersimpan(c, c.name || 'Video ' + id);
+            var suara = await muatSuara(id);
+            AT.pakaiPemutar(be); AT.bukaTersimpan(c, c.name || 'Video ' + id, suara);
             pop.ttl.textContent = c.name || 'Video'; keadaan('app'); pesan('');
         } catch (e) { AT.lepasPemutar(); bersihPop(); keadaan('panel'); pesan(e && e.message || 'Gagal membuka video.'); }
         ulangDicek(); return true;
