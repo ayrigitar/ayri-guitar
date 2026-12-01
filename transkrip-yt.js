@@ -123,6 +123,32 @@
         AT.lepasPemutar(); bersihPop(); keadaan('awal');
     }
 
+    /* ---------- tinggi halaman tetap selama berbagi ----------
+       Saat tab dibagikan, browser menambah bilah "Sharing … Stop sharing" di atas halaman sehingga layar lebih pendek ±60 px, lalu app.js
+       merapatkan tampilan (fit1-fit3: kotak chord mengecil, tombol berpindah). Selama berbagi, tinggi halaman dikunci ke ukuran sebelum
+       bilah muncul dan perapatan dibekukan: tata letak sama persis dengan aslinya; bagian paling bawah cukup digulir sedikit. */
+    var tinggi = null;
+    function catatTinggi() {
+        var m = document.querySelector('main.app');
+        tinggi = { h: Math.round((root.visualViewport && root.visualViewport.height) || root.innerHeight), fit: m ? ['fit1', 'fit2', 'fit3'].filter(function (c) { return m.classList.contains(c); }) : [] };
+    }
+    function kunciTinggi() {
+        if (!tinggi) return;
+        var de = document.documentElement, m = document.querySelector('main.app');
+        de.style.setProperty('--lv-h', tinggi.h + 'px'); de.classList.add('lv-tetap');
+        /* aturan CSS yang memakai tinggi layar langsung (max-height 700/690/620): tetap seperti sebelum bilah muncul */
+        [700, 690, 620].forEach(function (b) { de.classList.toggle('lv-ge' + b, tinggi.h > b); });
+        if (m) { m.classList.add('gulir'); m.classList.remove('fit1', 'fit2', 'fit3'); tinggi.fit.forEach(function (c) { m.classList.add(c); }); }
+    }
+    function lepasTinggi() {
+        var de = document.documentElement, m = document.querySelector('main.app');
+        if (!de.classList.contains('lv-tetap')) { tinggi = null; return; }
+        de.classList.remove('lv-tetap', 'lv-ge700', 'lv-ge690', 'lv-ge620'); de.style.removeProperty('--lv-h'); tinggi = null;
+        if (m) m.classList.remove('gulir');
+        root.scrollTo(0, 0);
+        try { root.dispatchEvent(new Event('resize')); } catch (e) {} /* app.js menghitung ulang ukuran layar */
+    }
+
     /* ---------- hasil tersimpan ---------- */
     function kunci(id) { return 'ayri-yt:' + id; }
     function ambil(id) { try { var j = JSON.parse(localStorage.getItem(kunci(id)) || 'null'); return j && Array.isArray(j.segs) && j.segs.length ? j : null; } catch (e) { return null; } }
@@ -222,6 +248,7 @@
         if (!chromium()) { pesan(PESAN_BROWSER); return; }
         pesan(''); batal = false;
         var senyap = senyapDipilih(), stream;
+        catatTinggi();
         try { stream = await TL.tangkap(senyap); }
         catch (e) { pesan(e && e.name === 'NotAllowedError' ? 'Pembagian dibatalkan.' : 'Browser tidak bisa membagikan tab: ' + (e && e.message || e)); return; }
         try { if (root.Notification && root.Notification.permission === 'default') root.Notification.requestPermission().catch(function () {}); } catch (e) {}
@@ -238,16 +265,17 @@
             kemajuan(status || ((senyap ? 'Senyap · ' : 'Analisis · ') + TL.mmss(v) + (total ? ' / ' + TL.mmss(total) : '')), total ? 100 * v / total : 0, true);
         }
         function akhiri(teks) { sibuk = false; AT.lepasPemutar(); bersihPop(); galat(teks || ''); ulangDicek(); }
+        kunciTinggi();
         try {
             rekam = await TL.mulai(stream, {
                 status: function (t) { status = t; maju(); },
                 waktu: maju,
                 hasil: function (h) { if (nStart === null) return; AT.isiLive(TL.gabung(h.frozen, h.live).map(function (g) { return { r: g.r, k: g.k, t0: keVideo(g.t0), t1: keVideo(g.t1) }; }).filter(function (g) { return g.t1 > g.t0; })); },
-                galat: function (t) { catatan(t); }, selesai: function (a) { selesai(a); }
+                galat: function (t) { catatan(t); }, selesai: function (a) { lepasTinggi(); selesai(a); }
             });
             sr = rekam.sr;
         } catch (e) {
-            sibuk = false; ulangDicek();
+            lepasTinggi(); sibuk = false; ulangDicek();
             pesan(e && e.message === 'tanpa-audio' ? 'Audionya tidak ikut terbagi. Ulangi, pilih tab ini, lalu centang "Bagikan audio tab" di dialog browser.' : 'Gagal memulai: ' + (e && e.message || e));
             return;
         }
@@ -317,6 +345,7 @@
         if (!jendela || sibuk) return;
         if (jendela.w.closed) { tutupJendela(); pesan('Jendela analisis sudah tertutup. Tekan Analisis video lagi.'); return; }
         var J = jendela, id = J.id, stream;
+        catatTinggi();
         try { stream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: { suppressLocalAudioPlayback: true }, selfBrowserSurface: 'exclude', preferCurrentTab: false }); }
         catch (e) { pesan(e && e.name === 'NotAllowedError' ? 'Pembagian dibatalkan. Tekan lagi, lalu pilih tab "AYRI Analisis".' : 'Browser tidak bisa membagikan tab: ' + (e && e.message || e)); return; }
         var vt = stream.getVideoTracks()[0], jenis = vt && vt.getSettings ? vt.getSettings().displaySurface : 'browser';
@@ -329,15 +358,16 @@
             var v = nStart === null ? 0 : keVideo(rekam ? rekam.detik() : 0);
             kemajuan(status || (nStart === null ? 'Menunggu jendela analisis…' : 'Live · ' + TL.mmss(v) + (total ? ' / ' + TL.mmss(total) : '')), total ? 100 * v / total : 0, true);
         }
+        kunciTinggi();
         try {
             rekam = await TL.mulai(stream, {
                 status: function (t) { status = t; maju(); }, waktu: maju,
                 hasil: function (h) { if (nStart === null) return; AT.isiLive(TL.gabung(h.frozen, h.live).map(function (g) { return { r: g.r, k: g.k, t0: keVideo(g.t0), t1: keVideo(g.t1) }; }).filter(function (g) { return g.t1 > g.t0; })); },
-                galat: function (t) { catatan(t); }, selesai: function (a) { selesai(a); }
+                galat: function (t) { catatan(t); }, selesai: function (a) { lepasTinggi(); selesai(a); }
             });
             sr = rekam.sr;
         } catch (e) {
-            sibuk = false; ulangDicek(); tampil(els.langkah, true);
+            lepasTinggi(); sibuk = false; ulangDicek(); tampil(els.langkah, true);
             pesan(e && e.message === 'tanpa-audio' ? 'Audionya tidak ikut terbagi. Ulangi, pilih tab "AYRI Analisis", lalu centang "Bagikan audio tab".' : 'Gagal memulai: ' + (e && e.message || e));
             return;
         }

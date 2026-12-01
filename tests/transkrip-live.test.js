@@ -103,6 +103,8 @@ test('halaman: panel YouTube terpasang, jendela video, pemutar menggantikan <aud
     assert.match(yt, /audio: \{ suppressLocalAudioPlayback: true \}, selfBrowserSurface: 'exclude'/, 'jendela analisis dibagikan senyap; tab ini tidak bisa dipilih');
     assert.ok(!/lvlaju|opts\.laju/.test(html + yt), 'pilihan 2x sudah dihapus');
     assert.match(js, /audio: senyap \? \{ suppressLocalAudioPlayback: true \} : true/, 'senyap: suara tab tidak keluar speaker tapi tetap tertangkap');
+    assert.match(yt, /selesai: function \(a\) \{ lepasTinggi\(\); selesai\(a\); \}/, 'tinggi halaman dilepas saat berbagi berhenti');
+    assert.match(baca('tools.css'), /html\.lv-tetap main\.app \{ height: var\(--lv-h\); \}/, 'tinggi halaman dikunci selama berbagi');
     assert.match(yt, /be\.kunci\(true\)/, 'putar\/jeda\/geser dari halaman dikunci selama analisis');
     assert.match(yt, /localStorage\.setItem\(kunci\(id\), JSON\.stringify\(AT\.hasil\(\)\)\)/, 'yang tersimpan hanya daftar chord');
 });
