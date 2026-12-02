@@ -108,3 +108,10 @@ test('halaman: panel YouTube terpasang, jendela video, pemutar menggantikan <aud
     assert.match(yt, /be\.kunci\(true\)/, 'putar\/jeda\/geser dari halaman dikunci selama analisis');
     assert.match(yt, /localStorage\.setItem\(kunci\(id\), JSON\.stringify\(AT\.hasil\(\)\)\)/, 'yang tersimpan hanya daftar chord');
 });
+
+test('tingkat kesulitan chord muncul begitu chord live pertama masuk, tidak menunggu analisis selesai', () => {
+    const html = baca('transkrip.html');
+    const isi = html.match(/AT\.isiLive = function \(list\) \{[^\n]*/);
+    assert.ok(isi, 'AT.isiLive ada');
+    assert.match(isi[0], /\$\('modew'\)\.hidden = !segs\.length/);
+});
