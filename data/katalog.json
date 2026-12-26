@@ -54,62 +54,6 @@
    "artikel": 0
   },
   {
-   "kode": "STK-P4FAFX",
-   "kategori": "gitar",
-   "jenis": "Klasik",
-   "kondisi": "bekas",
-   "nama": "Yamaha C315",
-   "warna": "Natural",
-   "deskripsi": "Gitar klasik Yamaha C315 warna natural ini dalam kondisi bekas tingkat Mint, hampir seperti baru tanpa cacat berarti. Cocok untuk pemain yang menginginkan suara klasik Yamaha yang hangat dan responsif.  \n\nSpesifikasi:  \n- Jumlah senar: 6 (nylon)  \n- Bahan body: top spruce, back & sides meranti  \n- Neck: nato, fingerboard rosewood  \n- Skala: 650 mm  \n- Bridge: rosewood  \n- Tuner: standar klasik  \n\nAyo coba langsung di toko untuk merasakan kenyamanannya! 🎸",
-   "harga": 850000,
-   "status": "tersedia",
-   "sisa": null,
-   "foto": [
-    {
-     "src": "foto/stok/gitar-klasik-yamaha-c315-natural-stk-p4fafx-600954.webp",
-     "kecil": "foto/stok/gitar-klasik-yamaha-c315-natural-stk-p4fafx-600954-k.webp"
-    },
-    {
-     "src": "foto/stok/gitar-klasik-yamaha-c315-natural-stk-p4fafx-d05d05.webp",
-     "kecil": "foto/stok/gitar-klasik-yamaha-c315-natural-stk-p4fafx-d05d05-k.webp"
-    },
-    {
-     "src": "foto/stok/gitar-klasik-yamaha-c315-natural-stk-p4fafx-1f2125.webp",
-     "kecil": "foto/stok/gitar-klasik-yamaha-c315-natural-stk-p4fafx-1f2125-k.webp"
-    },
-    {
-     "src": "foto/stok/gitar-klasik-yamaha-c315-natural-stk-p4fafx-bfc667.webp",
-     "kecil": "foto/stok/gitar-klasik-yamaha-c315-natural-stk-p4fafx-bfc667-k.webp"
-    },
-    {
-     "src": "foto/stok/gitar-klasik-yamaha-c315-natural-stk-p4fafx-b3db50.webp",
-     "kecil": "foto/stok/gitar-klasik-yamaha-c315-natural-stk-p4fafx-b3db50-k.webp"
-    },
-    {
-     "src": "foto/stok/gitar-klasik-yamaha-c315-natural-stk-p4fafx-e942d8.webp",
-     "kecil": "foto/stok/gitar-klasik-yamaha-c315-natural-stk-p4fafx-e942d8-k.webp"
-    },
-    {
-     "src": "foto/stok/gitar-klasik-yamaha-c315-natural-stk-p4fafx-212667.webp",
-     "kecil": "foto/stok/gitar-klasik-yamaha-c315-natural-stk-p4fafx-212667-k.webp"
-    },
-    {
-     "src": "foto/stok/gitar-klasik-yamaha-c315-natural-stk-p4fafx-7db7e5.webp",
-     "kecil": "foto/stok/gitar-klasik-yamaha-c315-natural-stk-p4fafx-7db7e5-k.webp"
-    },
-    {
-     "src": "foto/stok/gitar-klasik-yamaha-c315-natural-stk-p4fafx-5f77be.webp",
-     "kecil": "foto/stok/gitar-klasik-yamaha-c315-natural-stk-p4fafx-5f77be-k.webp"
-    },
-    {
-     "src": "foto/stok/gitar-klasik-yamaha-c315-natural-stk-p4fafx-f66c02.webp",
-     "kecil": "foto/stok/gitar-klasik-yamaha-c315-natural-stk-p4fafx-f66c02-k.webp"
-    }
-   ],
-   "tingkat": "Mint",
-   "artikel": 1
-  },
-  {
    "kode": "STK-SUKWGW",
    "kategori": "gitar",
    "jenis": "Akustik Elektrik",
@@ -168,7 +112,7 @@
     "Ovation Style",
     "Fiber Back"
    ],
-   "artikel": 2
+   "artikel": 1
   },
   {
    "kode": "STK-MJM3ZN",
@@ -227,7 +171,7 @@
    "fitur": [
     "Vintage"
    ],
-   "artikel": 3
+   "artikel": 2
   },
   {
    "kode": "STK-CEPNFK",
@@ -257,7 +201,7 @@
     "Super Light",
     "Anti Rust"
    ],
-   "artikel": 4,
+   "artikel": 3,
    "grup": "aw436p-senar"
   },
   {
@@ -288,7 +232,7 @@
     "Extra Light",
     "Phosphor Bronze"
    ],
-   "artikel": 5,
+   "artikel": 4,
    "grup": "aw436p-senar"
   },
   {
@@ -318,7 +262,7 @@
     "Phosphor Bronze",
     "Nano Coating"
    ],
-   "artikel": 6,
+   "artikel": 5,
    "grup": "awr486-senar"
   },
   {
@@ -348,7 +292,7 @@
     "Nano Coating",
     "Phosphor Bronze"
    ],
-   "artikel": 7,
+   "artikel": 6,
    "grup": "awr486-senar"
   },
   {
@@ -378,7 +322,7 @@
    "ukuran": "010",
    "merek": "Orphee",
    "seri": "SE",
-   "artikel": 8,
+   "artikel": 7,
    "grup": "se-senar"
   },
   {
@@ -402,7 +346,7 @@
    "ukuran": "5 Meter",
    "merek": "Beyer",
    "seri": "ISO100LU",
-   "artikel": 9,
+   "artikel": 8,
    "grup": "iso100lu-kabel"
   },
   {
@@ -426,7 +370,7 @@
    "ukuran": "3 Meter",
    "merek": "Beyer",
    "seri": "ISO100LU",
-   "artikel": 10,
+   "artikel": 9,
    "grup": "iso100lu-kabel"
   },
   {
@@ -460,7 +404,7 @@
     "Phosphor Bronze",
     "Warm"
    ],
-   "artikel": 11,
+   "artikel": 10,
    "grup": "sa-senar"
   },
   {
@@ -493,7 +437,7 @@
    "fitur": [
     "Phosphor Bronze"
    ],
-   "artikel": 12,
+   "artikel": 11,
    "grup": "sa-senar"
   },
   {
@@ -524,7 +468,7 @@
    "ukuran": "Hard Tension",
    "merek": "Orphee",
    "seri": "SC",
-   "artikel": 13,
+   "artikel": 12,
    "grup": "sc-senar"
   },
   {
@@ -555,7 +499,7 @@
    "ukuran": "Normal Tension",
    "merek": "Orphee",
    "seri": "SC",
-   "artikel": 14,
+   "artikel": 13,
    "grup": "sc-senar"
   },
   {
@@ -585,7 +529,7 @@
    "ukuran": "009",
    "merek": "Orphee",
    "seri": "QA",
-   "artikel": 15,
+   "artikel": 14,
    "grup": "qa-senar"
   },
   {
@@ -615,7 +559,7 @@
    "ukuran": "010",
    "merek": "Orphee",
    "seri": "QA",
-   "artikel": 16,
+   "artikel": 15,
    "grup": "qa-senar"
   },
   {
@@ -643,7 +587,7 @@
    ],
    "merek": "JOYO",
    "seri": "JCP",
-   "artikel": 17,
+   "artikel": 16,
    "grup": "jcp-capo"
   },
   {
@@ -671,7 +615,7 @@
     "Guitalele"
    ],
    "merek": "TaffStudio",
-   "artikel": 18
+   "artikel": 17
   },
   {
    "kode": "STK-6DZ7XA",
@@ -701,7 +645,7 @@
    ],
    "merek": "JOYO",
    "seri": "JCP",
-   "artikel": 19,
+   "artikel": 18,
    "grup": "jcp-capo"
   },
   {
@@ -731,7 +675,7 @@
    "ukuran": "010",
    "merek": "Orphee",
    "seri": "RX",
-   "artikel": 20,
+   "artikel": 19,
    "grup": "rx-senar"
   },
   {
@@ -761,7 +705,7 @@
    "ukuran": "011",
    "merek": "Orphee",
    "seri": "RX",
-   "artikel": 21,
+   "artikel": 20,
    "grup": "rx-senar"
   },
   {
@@ -791,7 +735,7 @@
    "ukuran": "009",
    "merek": "Orphee",
    "seri": "RX",
-   "artikel": 22,
+   "artikel": 21,
    "grup": "rx-senar"
   },
   {
@@ -820,7 +764,7 @@
    ],
    "ukuran": "Hard Tension",
    "merek": "Orphee",
-   "artikel": 23
+   "artikel": 22
   },
   {
    "kode": "STK-RT4XNQ",
@@ -849,7 +793,7 @@
    "ukuran": "009",
    "merek": "Orphee",
    "seri": "SE",
-   "artikel": 24,
+   "artikel": 23,
    "grup": "se-senar"
   },
   {
@@ -879,7 +823,7 @@
    "ukuran": "011",
    "merek": "Orphee",
    "seri": "SE",
-   "artikel": 25,
+   "artikel": 24,
    "grup": "se-senar"
   },
   {
@@ -909,7 +853,7 @@
    "ukuran": "011",
    "merek": "Orphee",
    "seri": "QE",
-   "artikel": 26,
+   "artikel": 25,
    "grup": "qe-senar"
   },
   {
@@ -939,7 +883,7 @@
    "ukuran": "010",
    "merek": "Orphee",
    "seri": "QE",
-   "artikel": 27,
+   "artikel": 26,
    "grup": "qe-senar"
   },
   {
@@ -969,7 +913,7 @@
    "ukuran": "009",
    "merek": "Orphee",
    "seri": "QE",
-   "artikel": 28,
+   "artikel": 27,
    "grup": "qe-senar"
   },
   {
@@ -999,7 +943,7 @@
    "ukuran": "011",
    "merek": "Orphee",
    "seri": "TX",
-   "artikel": 29,
+   "artikel": 28,
    "grup": "tx-senar"
   },
   {
@@ -1034,7 +978,7 @@
     "Warm",
     "Extra Light"
    ],
-   "artikel": 30,
+   "artikel": 29,
    "grup": "sa-senar"
   },
   {
@@ -1064,7 +1008,7 @@
    "ukuran": "012",
    "merek": "Orphee",
    "seri": "QA",
-   "artikel": 31,
+   "artikel": 30,
    "grup": "qa-senar"
   },
   {
@@ -1094,7 +1038,7 @@
    "ukuran": "011",
    "merek": "Orphee",
    "seri": "QA",
-   "artikel": 32,
+   "artikel": 31,
    "grup": "qa-senar"
   },
   {
@@ -1125,7 +1069,7 @@
    "ukuran": "Hard Tension",
    "merek": "Orphee",
    "seri": "QC",
-   "artikel": 33,
+   "artikel": 32,
    "grup": "qc-senar"
   },
   {
@@ -1156,7 +1100,7 @@
    "ukuran": "Normal Tension",
    "merek": "Orphee",
    "seri": "QC",
-   "artikel": 34,
+   "artikel": 33,
    "grup": "qc-senar"
   },
   {
@@ -1187,7 +1131,7 @@
    "ukuran": "Hard Tension",
    "merek": "Orphee",
    "seri": "NX",
-   "artikel": 35,
+   "artikel": 34,
    "grup": "nx-senar"
   },
   {
@@ -1218,7 +1162,7 @@
    "ukuran": "Normal Tension",
    "merek": "Orphee",
    "seri": "NX",
-   "artikel": 36,
+   "artikel": 35,
    "grup": "nx-senar"
   },
   {
@@ -1248,7 +1192,7 @@
    "ukuran": "010",
    "merek": "Orphee",
    "seri": "TX",
-   "artikel": 37,
+   "artikel": 36,
    "grup": "tx-senar"
   },
   {
@@ -1293,7 +1237,7 @@
     }
    ],
    "tingkat": "Very Good",
-   "artikel": 38
+   "artikel": 37
   },
   {
    "kode": "STK-6J8WP3",
@@ -1341,7 +1285,7 @@
     }
    ],
    "tingkat": "Good",
-   "artikel": 39
+   "artikel": 38
   },
   {
    "kode": "STK-TZEN4Z",
@@ -1397,7 +1341,7 @@
     }
    ],
    "tingkat": "Very Good",
-   "artikel": 40
+   "artikel": 39
   },
   {
    "kode": "STK-U3X8N4",
@@ -1445,7 +1389,7 @@
     }
    ],
    "tingkat": "Excellent",
-   "artikel": 41
+   "artikel": 40
   },
   {
    "kode": "STK-UKV3BK",
@@ -1500,7 +1444,7 @@
      "kecil": "foto/stok/1a1bf9bf8a68cf0ae6df-k.webp"
     }
    ],
-   "artikel": 42
+   "artikel": 41
   },
   {
    "kode": "STK-VM7JT5",
@@ -1528,7 +1472,7 @@
    ],
    "tipe": "Hardcase",
    "ukuran": "Standard Jumbo",
-   "artikel": 43
+   "artikel": 42
   },
   {
    "kode": "STK-752B52",
@@ -1583,7 +1527,7 @@
      "kecil": "foto/stok/e7844f12235295e49a13-k.webp"
     }
    ],
-   "artikel": 44
+   "artikel": 43
   },
   {
    "kode": "STK-QFV3U3",
@@ -1635,7 +1579,7 @@
     }
    ],
    "tingkat": "Mint",
-   "artikel": 45
+   "artikel": 44
   }
  ],
  "sampul": {
