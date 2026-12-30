@@ -3,6 +3,56 @@
  "v": 4,
  "item": [
   {
+   "kode": "STK-9JQ5HF",
+   "kategori": "aksesoris",
+   "jenis": "Efek & amplifier",
+   "kondisi": "baru",
+   "nama": "Kevin Keyboard",
+   "warna": "",
+   "deskripsi": "Amplifier Keyboard Kevin KB/X 550 cocok untuk memperkuat suara keyboard Anda, baik di latihan rumah maupun panggung kecil. Dengan daya output yang stabil, suara tetap jernih dan tidak terdistorsi bahkan pada volume tinggi. Desainnya yang ringkas memudahkan penempatan dan transportasi. Ayo coba langsung di toko! 🎸",
+   "harga": 1250000,
+   "status": "tersedia",
+   "sisa": 1,
+   "foto": [
+    {
+     "src": "foto/stok/amplifier-kevin-keyboard-stk-9jq5hf-650f7d.webp",
+     "kecil": "foto/stok/amplifier-kevin-keyboard-stk-9jq5hf-650f7d-k.webp"
+    },
+    {
+     "src": "foto/stok/amplifier-kevin-keyboard-stk-9jq5hf-c38739.webp",
+     "kecil": "foto/stok/amplifier-kevin-keyboard-stk-9jq5hf-c38739-k.webp"
+    },
+    {
+     "src": "foto/stok/amplifier-kevin-keyboard-stk-9jq5hf-e7698e.webp",
+     "kecil": "foto/stok/amplifier-kevin-keyboard-stk-9jq5hf-e7698e-k.webp"
+    },
+    {
+     "src": "foto/stok/amplifier-kevin-keyboard-stk-9jq5hf-fc47f3.webp",
+     "kecil": "foto/stok/amplifier-kevin-keyboard-stk-9jq5hf-fc47f3-k.webp"
+    },
+    {
+     "src": "foto/stok/amplifier-kevin-keyboard-stk-9jq5hf-288789.webp",
+     "kecil": "foto/stok/amplifier-kevin-keyboard-stk-9jq5hf-288789-k.webp"
+    },
+    {
+     "src": "foto/stok/amplifier-kevin-keyboard-stk-9jq5hf-810d2e.webp",
+     "kecil": "foto/stok/amplifier-kevin-keyboard-stk-9jq5hf-810d2e-k.webp"
+    },
+    {
+     "src": "foto/stok/amplifier-kevin-keyboard-stk-9jq5hf-799c8a.webp",
+     "kecil": "foto/stok/amplifier-kevin-keyboard-stk-9jq5hf-799c8a-k.webp"
+    },
+    {
+     "src": "foto/stok/amplifier-kevin-keyboard-stk-9jq5hf-86623d.webp",
+     "kecil": "foto/stok/amplifier-kevin-keyboard-stk-9jq5hf-86623d-k.webp"
+    }
+   ],
+   "tipe": "Amplifier",
+   "merek": "Kevin",
+   "seri": "KB/X 550",
+   "artikel": 0
+  },
+  {
    "kode": "STK-8E928C",
    "kategori": "gitar",
    "jenis": "Bass",
@@ -51,7 +101,7 @@
    "fitur": [
     "Active Pickup"
    ],
-   "artikel": 0
+   "artikel": 1
   },
   {
    "kode": "STK-SUKWGW",
@@ -112,7 +162,7 @@
     "Ovation Style",
     "Fiber Back"
    ],
-   "artikel": 1
+   "artikel": 2
   },
   {
    "kode": "STK-MJM3ZN",
@@ -171,7 +221,7 @@
    "fitur": [
     "Vintage"
    ],
-   "artikel": 2
+   "artikel": 3
   },
   {
    "kode": "STK-CEPNFK",
@@ -201,7 +251,7 @@
     "Super Light",
     "Anti Rust"
    ],
-   "artikel": 3,
+   "artikel": 4,
    "grup": "aw436p-senar"
   },
   {
@@ -232,7 +282,7 @@
     "Extra Light",
     "Phosphor Bronze"
    ],
-   "artikel": 4,
+   "artikel": 5,
    "grup": "aw436p-senar"
   },
   {
@@ -262,7 +312,7 @@
     "Phosphor Bronze",
     "Nano Coating"
    ],
-   "artikel": 5,
+   "artikel": 6,
    "grup": "awr486-senar"
   },
   {
@@ -292,7 +342,7 @@
     "Nano Coating",
     "Phosphor Bronze"
    ],
-   "artikel": 6,
+   "artikel": 7,
    "grup": "awr486-senar"
   },
   {
@@ -322,7 +372,7 @@
    "ukuran": "010",
    "merek": "Orphee",
    "seri": "SE",
-   "artikel": 7,
+   "artikel": 8,
    "grup": "se-senar"
   },
   {
@@ -346,7 +396,7 @@
    "ukuran": "5 Meter",
    "merek": "Beyer",
    "seri": "ISO100LU",
-   "artikel": 8,
+   "artikel": 9,
    "grup": "iso100lu-kabel"
   },
   {
@@ -370,7 +420,7 @@
    "ukuran": "3 Meter",
    "merek": "Beyer",
    "seri": "ISO100LU",
-   "artikel": 9,
+   "artikel": 10,
    "grup": "iso100lu-kabel"
   },
   {
@@ -404,7 +454,7 @@
     "Phosphor Bronze",
     "Warm"
    ],
-   "artikel": 10,
+   "artikel": 11,
    "grup": "sa-senar"
   },
   {
@@ -437,7 +487,7 @@
    "fitur": [
     "Phosphor Bronze"
    ],
-   "artikel": 11,
+   "artikel": 12,
    "grup": "sa-senar"
   },
   {
@@ -468,7 +518,7 @@
    "ukuran": "Hard Tension",
    "merek": "Orphee",
    "seri": "SC",
-   "artikel": 12,
+   "artikel": 13,
    "grup": "sc-senar"
   },
   {
@@ -499,7 +549,7 @@
    "ukuran": "Normal Tension",
    "merek": "Orphee",
    "seri": "SC",
-   "artikel": 13,
+   "artikel": 14,
    "grup": "sc-senar"
   },
   {
@@ -529,7 +579,7 @@
    "ukuran": "009",
    "merek": "Orphee",
    "seri": "QA",
-   "artikel": 14,
+   "artikel": 15,
    "grup": "qa-senar"
   },
   {
@@ -559,7 +609,7 @@
    "ukuran": "010",
    "merek": "Orphee",
    "seri": "QA",
-   "artikel": 15,
+   "artikel": 16,
    "grup": "qa-senar"
   },
   {
@@ -587,7 +637,7 @@
    ],
    "merek": "JOYO",
    "seri": "JCP",
-   "artikel": 16,
+   "artikel": 17,
    "grup": "jcp-capo"
   },
   {
@@ -615,7 +665,7 @@
     "Guitalele"
    ],
    "merek": "TaffStudio",
-   "artikel": 17
+   "artikel": 18
   },
   {
    "kode": "STK-6DZ7XA",
@@ -645,7 +695,7 @@
    ],
    "merek": "JOYO",
    "seri": "JCP",
-   "artikel": 18,
+   "artikel": 19,
    "grup": "jcp-capo"
   },
   {
@@ -675,7 +725,7 @@
    "ukuran": "010",
    "merek": "Orphee",
    "seri": "RX",
-   "artikel": 19,
+   "artikel": 20,
    "grup": "rx-senar"
   },
   {
@@ -705,7 +755,7 @@
    "ukuran": "011",
    "merek": "Orphee",
    "seri": "RX",
-   "artikel": 20,
+   "artikel": 21,
    "grup": "rx-senar"
   },
   {
@@ -735,7 +785,7 @@
    "ukuran": "009",
    "merek": "Orphee",
    "seri": "RX",
-   "artikel": 21,
+   "artikel": 22,
    "grup": "rx-senar"
   },
   {
@@ -764,7 +814,7 @@
    ],
    "ukuran": "Hard Tension",
    "merek": "Orphee",
-   "artikel": 22
+   "artikel": 23
   },
   {
    "kode": "STK-RT4XNQ",
@@ -793,7 +843,7 @@
    "ukuran": "009",
    "merek": "Orphee",
    "seri": "SE",
-   "artikel": 23,
+   "artikel": 24,
    "grup": "se-senar"
   },
   {
@@ -823,7 +873,7 @@
    "ukuran": "011",
    "merek": "Orphee",
    "seri": "SE",
-   "artikel": 24,
+   "artikel": 25,
    "grup": "se-senar"
   },
   {
@@ -853,7 +903,7 @@
    "ukuran": "011",
    "merek": "Orphee",
    "seri": "QE",
-   "artikel": 25,
+   "artikel": 26,
    "grup": "qe-senar"
   },
   {
@@ -883,7 +933,7 @@
    "ukuran": "010",
    "merek": "Orphee",
    "seri": "QE",
-   "artikel": 26,
+   "artikel": 27,
    "grup": "qe-senar"
   },
   {
@@ -913,7 +963,7 @@
    "ukuran": "009",
    "merek": "Orphee",
    "seri": "QE",
-   "artikel": 27,
+   "artikel": 28,
    "grup": "qe-senar"
   },
   {
@@ -943,7 +993,7 @@
    "ukuran": "011",
    "merek": "Orphee",
    "seri": "TX",
-   "artikel": 28,
+   "artikel": 29,
    "grup": "tx-senar"
   },
   {
@@ -978,7 +1028,7 @@
     "Warm",
     "Extra Light"
    ],
-   "artikel": 29,
+   "artikel": 30,
    "grup": "sa-senar"
   },
   {
@@ -1008,7 +1058,7 @@
    "ukuran": "012",
    "merek": "Orphee",
    "seri": "QA",
-   "artikel": 30,
+   "artikel": 31,
    "grup": "qa-senar"
   },
   {
@@ -1038,7 +1088,7 @@
    "ukuran": "011",
    "merek": "Orphee",
    "seri": "QA",
-   "artikel": 31,
+   "artikel": 32,
    "grup": "qa-senar"
   },
   {
@@ -1069,7 +1119,7 @@
    "ukuran": "Hard Tension",
    "merek": "Orphee",
    "seri": "QC",
-   "artikel": 32,
+   "artikel": 33,
    "grup": "qc-senar"
   },
   {
@@ -1100,7 +1150,7 @@
    "ukuran": "Normal Tension",
    "merek": "Orphee",
    "seri": "QC",
-   "artikel": 33,
+   "artikel": 34,
    "grup": "qc-senar"
   },
   {
@@ -1131,7 +1181,7 @@
    "ukuran": "Hard Tension",
    "merek": "Orphee",
    "seri": "NX",
-   "artikel": 34,
+   "artikel": 35,
    "grup": "nx-senar"
   },
   {
@@ -1162,7 +1212,7 @@
    "ukuran": "Normal Tension",
    "merek": "Orphee",
    "seri": "NX",
-   "artikel": 35,
+   "artikel": 36,
    "grup": "nx-senar"
   },
   {
@@ -1192,7 +1242,7 @@
    "ukuran": "010",
    "merek": "Orphee",
    "seri": "TX",
-   "artikel": 36,
+   "artikel": 37,
    "grup": "tx-senar"
   },
   {
@@ -1237,7 +1287,7 @@
     }
    ],
    "tingkat": "Very Good",
-   "artikel": 37
+   "artikel": 38
   },
   {
    "kode": "STK-6J8WP3",
@@ -1285,7 +1335,7 @@
     }
    ],
    "tingkat": "Good",
-   "artikel": 38
+   "artikel": 39
   },
   {
    "kode": "STK-TZEN4Z",
@@ -1341,7 +1391,7 @@
     }
    ],
    "tingkat": "Very Good",
-   "artikel": 39
+   "artikel": 40
   },
   {
    "kode": "STK-U3X8N4",
@@ -1389,7 +1439,7 @@
     }
    ],
    "tingkat": "Excellent",
-   "artikel": 40
+   "artikel": 41
   },
   {
    "kode": "STK-UKV3BK",
@@ -1444,7 +1494,7 @@
      "kecil": "foto/stok/1a1bf9bf8a68cf0ae6df-k.webp"
     }
    ],
-   "artikel": 41
+   "artikel": 42
   },
   {
    "kode": "STK-VM7JT5",
@@ -1472,7 +1522,7 @@
    ],
    "tipe": "Hardcase",
    "ukuran": "Standard Jumbo",
-   "artikel": 42
+   "artikel": 43
   },
   {
    "kode": "STK-752B52",
@@ -1527,7 +1577,7 @@
      "kecil": "foto/stok/e7844f12235295e49a13-k.webp"
     }
    ],
-   "artikel": 43
+   "artikel": 44
   },
   {
    "kode": "STK-QFV3U3",
@@ -1579,7 +1629,7 @@
     }
    ],
    "tingkat": "Mint",
-   "artikel": 44
+   "artikel": 45
   }
  ],
  "sampul": {
