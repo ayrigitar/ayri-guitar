@@ -53,6 +53,59 @@
    "artikel": 0
   },
   {
+   "kode": "STK-VMN7BR",
+   "kategori": "aksesoris",
+   "jenis": "Efek & amplifier",
+   "kondisi": "baru",
+   "nama": "Silver Crest Predator 90",
+   "warna": "",
+   "deskripsi": "Amplifier Predator 90 cocok untuk latihan, rehearsal, atau penampilan kecil berkat daya 90 watt yang cukup kuat namun tetap ringan dibawa. Tonalnya fleksibel, dengan kontrol bass, mid, treble serta efek built‑in yang memudahkan pencarian suara yang diinginkan. Karena kondisinya baru, semua komponen dalam keadaan prima siap pakai. Yuk, coba langsung di toko kami! 🎸",
+   "harga": 2500000,
+   "status": "tersedia",
+   "sisa": 1,
+   "foto": [
+    {
+     "src": "foto/stok/amplifier-silver-crest-predator-90-stk-vmn7br-f4f82c.webp",
+     "kecil": "foto/stok/amplifier-silver-crest-predator-90-stk-vmn7br-f4f82c-k.webp"
+    },
+    {
+     "src": "foto/stok/amplifier-silver-crest-predator-90-stk-vmn7br-5ca54a.webp",
+     "kecil": "foto/stok/amplifier-silver-crest-predator-90-stk-vmn7br-5ca54a-k.webp"
+    },
+    {
+     "src": "foto/stok/amplifier-silver-crest-predator-90-stk-vmn7br-cf22f8.webp",
+     "kecil": "foto/stok/amplifier-silver-crest-predator-90-stk-vmn7br-cf22f8-k.webp"
+    },
+    {
+     "src": "foto/stok/amplifier-silver-crest-predator-90-stk-vmn7br-3b4256.webp",
+     "kecil": "foto/stok/amplifier-silver-crest-predator-90-stk-vmn7br-3b4256-k.webp"
+    },
+    {
+     "src": "foto/stok/amplifier-silver-crest-predator-90-stk-vmn7br-e83c95.webp",
+     "kecil": "foto/stok/amplifier-silver-crest-predator-90-stk-vmn7br-e83c95-k.webp"
+    },
+    {
+     "src": "foto/stok/amplifier-silver-crest-predator-90-stk-vmn7br-479782.webp",
+     "kecil": "foto/stok/amplifier-silver-crest-predator-90-stk-vmn7br-479782-k.webp"
+    },
+    {
+     "src": "foto/stok/amplifier-silver-crest-predator-90-stk-vmn7br-0066c2.webp",
+     "kecil": "foto/stok/amplifier-silver-crest-predator-90-stk-vmn7br-0066c2-k.webp"
+    },
+    {
+     "src": "foto/stok/amplifier-silver-crest-predator-90-stk-vmn7br-690a05.webp",
+     "kecil": "foto/stok/amplifier-silver-crest-predator-90-stk-vmn7br-690a05-k.webp"
+    },
+    {
+     "src": "foto/stok/amplifier-silver-crest-predator-90-stk-vmn7br-da9640.webp",
+     "kecil": "foto/stok/amplifier-silver-crest-predator-90-stk-vmn7br-da9640-k.webp"
+    }
+   ],
+   "tipe": "Amplifier",
+   "merek": "Silver Crest",
+   "artikel": 1
+  },
+  {
    "kode": "STK-8E928C",
    "kategori": "gitar",
    "jenis": "Bass",
@@ -101,7 +154,7 @@
    "fitur": [
     "Active Pickup"
    ],
-   "artikel": 1
+   "artikel": 2
   },
   {
    "kode": "STK-SUKWGW",
@@ -162,7 +215,7 @@
     "Ovation Style",
     "Fiber Back"
    ],
-   "artikel": 2
+   "artikel": 3
   },
   {
    "kode": "STK-MJM3ZN",
@@ -221,7 +274,7 @@
    "fitur": [
     "Vintage"
    ],
-   "artikel": 3
+   "artikel": 4
   },
   {
    "kode": "STK-CEPNFK",
@@ -251,7 +304,7 @@
     "Super Light",
     "Anti Rust"
    ],
-   "artikel": 4,
+   "artikel": 5,
    "grup": "aw436p-senar"
   },
   {
@@ -282,7 +335,7 @@
     "Extra Light",
     "Phosphor Bronze"
    ],
-   "artikel": 5,
+   "artikel": 6,
    "grup": "aw436p-senar"
   },
   {
@@ -312,7 +365,7 @@
     "Phosphor Bronze",
     "Nano Coating"
    ],
-   "artikel": 6,
+   "artikel": 7,
    "grup": "awr486-senar"
   },
   {
@@ -342,7 +395,7 @@
     "Nano Coating",
     "Phosphor Bronze"
    ],
-   "artikel": 7,
+   "artikel": 8,
    "grup": "awr486-senar"
   },
   {
@@ -372,7 +425,7 @@
    "ukuran": "010",
    "merek": "Orphee",
    "seri": "SE",
-   "artikel": 8,
+   "artikel": 9,
    "grup": "se-senar"
   },
   {
@@ -396,7 +449,7 @@
    "ukuran": "5 Meter",
    "merek": "Beyer",
    "seri": "ISO100LU",
-   "artikel": 9,
+   "artikel": 10,
    "grup": "iso100lu-kabel"
   },
   {
@@ -420,7 +473,7 @@
    "ukuran": "3 Meter",
    "merek": "Beyer",
    "seri": "ISO100LU",
-   "artikel": 10,
+   "artikel": 11,
    "grup": "iso100lu-kabel"
   },
   {
@@ -454,7 +507,7 @@
     "Phosphor Bronze",
     "Warm"
    ],
-   "artikel": 11,
+   "artikel": 12,
    "grup": "sa-senar"
   },
   {
@@ -487,7 +540,7 @@
    "fitur": [
     "Phosphor Bronze"
    ],
-   "artikel": 12,
+   "artikel": 13,
    "grup": "sa-senar"
   },
   {
@@ -518,7 +571,7 @@
    "ukuran": "Hard Tension",
    "merek": "Orphee",
    "seri": "SC",
-   "artikel": 13,
+   "artikel": 14,
    "grup": "sc-senar"
   },
   {
@@ -549,7 +602,7 @@
    "ukuran": "Normal Tension",
    "merek": "Orphee",
    "seri": "SC",
-   "artikel": 14,
+   "artikel": 15,
    "grup": "sc-senar"
   },
   {
@@ -579,7 +632,7 @@
    "ukuran": "009",
    "merek": "Orphee",
    "seri": "QA",
-   "artikel": 15,
+   "artikel": 16,
    "grup": "qa-senar"
   },
   {
@@ -609,7 +662,7 @@
    "ukuran": "010",
    "merek": "Orphee",
    "seri": "QA",
-   "artikel": 16,
+   "artikel": 17,
    "grup": "qa-senar"
   },
   {
@@ -637,7 +690,7 @@
    ],
    "merek": "JOYO",
    "seri": "JCP",
-   "artikel": 17,
+   "artikel": 18,
    "grup": "jcp-capo"
   },
   {
@@ -665,7 +718,7 @@
     "Guitalele"
    ],
    "merek": "TaffStudio",
-   "artikel": 18
+   "artikel": 19
   },
   {
    "kode": "STK-6DZ7XA",
@@ -695,7 +748,7 @@
    ],
    "merek": "JOYO",
    "seri": "JCP",
-   "artikel": 19,
+   "artikel": 20,
    "grup": "jcp-capo"
   },
   {
@@ -725,7 +778,7 @@
    "ukuran": "010",
    "merek": "Orphee",
    "seri": "RX",
-   "artikel": 20,
+   "artikel": 21,
    "grup": "rx-senar"
   },
   {
@@ -755,7 +808,7 @@
    "ukuran": "011",
    "merek": "Orphee",
    "seri": "RX",
-   "artikel": 21,
+   "artikel": 22,
    "grup": "rx-senar"
   },
   {
@@ -785,7 +838,7 @@
    "ukuran": "009",
    "merek": "Orphee",
    "seri": "RX",
-   "artikel": 22,
+   "artikel": 23,
    "grup": "rx-senar"
   },
   {
@@ -814,7 +867,7 @@
    ],
    "ukuran": "Hard Tension",
    "merek": "Orphee",
-   "artikel": 23
+   "artikel": 24
   },
   {
    "kode": "STK-RT4XNQ",
@@ -843,7 +896,7 @@
    "ukuran": "009",
    "merek": "Orphee",
    "seri": "SE",
-   "artikel": 24,
+   "artikel": 25,
    "grup": "se-senar"
   },
   {
@@ -873,7 +926,7 @@
    "ukuran": "011",
    "merek": "Orphee",
    "seri": "SE",
-   "artikel": 25,
+   "artikel": 26,
    "grup": "se-senar"
   },
   {
@@ -903,7 +956,7 @@
    "ukuran": "011",
    "merek": "Orphee",
    "seri": "QE",
-   "artikel": 26,
+   "artikel": 27,
    "grup": "qe-senar"
   },
   {
@@ -933,7 +986,7 @@
    "ukuran": "010",
    "merek": "Orphee",
    "seri": "QE",
-   "artikel": 27,
+   "artikel": 28,
    "grup": "qe-senar"
   },
   {
@@ -963,7 +1016,7 @@
    "ukuran": "009",
    "merek": "Orphee",
    "seri": "QE",
-   "artikel": 28,
+   "artikel": 29,
    "grup": "qe-senar"
   },
   {
@@ -993,7 +1046,7 @@
    "ukuran": "011",
    "merek": "Orphee",
    "seri": "TX",
-   "artikel": 29,
+   "artikel": 30,
    "grup": "tx-senar"
   },
   {
@@ -1028,7 +1081,7 @@
     "Warm",
     "Extra Light"
    ],
-   "artikel": 30,
+   "artikel": 31,
    "grup": "sa-senar"
   },
   {
@@ -1058,7 +1111,7 @@
    "ukuran": "012",
    "merek": "Orphee",
    "seri": "QA",
-   "artikel": 31,
+   "artikel": 32,
    "grup": "qa-senar"
   },
   {
@@ -1088,7 +1141,7 @@
    "ukuran": "011",
    "merek": "Orphee",
    "seri": "QA",
-   "artikel": 32,
+   "artikel": 33,
    "grup": "qa-senar"
   },
   {
@@ -1119,7 +1172,7 @@
    "ukuran": "Hard Tension",
    "merek": "Orphee",
    "seri": "QC",
-   "artikel": 33,
+   "artikel": 34,
    "grup": "qc-senar"
   },
   {
@@ -1150,7 +1203,7 @@
    "ukuran": "Normal Tension",
    "merek": "Orphee",
    "seri": "QC",
-   "artikel": 34,
+   "artikel": 35,
    "grup": "qc-senar"
   },
   {
@@ -1181,7 +1234,7 @@
    "ukuran": "Hard Tension",
    "merek": "Orphee",
    "seri": "NX",
-   "artikel": 35,
+   "artikel": 36,
    "grup": "nx-senar"
   },
   {
@@ -1212,7 +1265,7 @@
    "ukuran": "Normal Tension",
    "merek": "Orphee",
    "seri": "NX",
-   "artikel": 36,
+   "artikel": 37,
    "grup": "nx-senar"
   },
   {
@@ -1242,7 +1295,7 @@
    "ukuran": "010",
    "merek": "Orphee",
    "seri": "TX",
-   "artikel": 37,
+   "artikel": 38,
    "grup": "tx-senar"
   },
   {
@@ -1287,7 +1340,7 @@
     }
    ],
    "tingkat": "Very Good",
-   "artikel": 38
+   "artikel": 39
   },
   {
    "kode": "STK-6J8WP3",
@@ -1335,7 +1388,7 @@
     }
    ],
    "tingkat": "Good",
-   "artikel": 39
+   "artikel": 40
   },
   {
    "kode": "STK-TZEN4Z",
@@ -1391,7 +1444,7 @@
     }
    ],
    "tingkat": "Very Good",
-   "artikel": 40
+   "artikel": 41
   },
   {
    "kode": "STK-U3X8N4",
@@ -1439,7 +1492,7 @@
     }
    ],
    "tingkat": "Excellent",
-   "artikel": 41
+   "artikel": 42
   },
   {
    "kode": "STK-UKV3BK",
@@ -1494,7 +1547,7 @@
      "kecil": "foto/stok/1a1bf9bf8a68cf0ae6df-k.webp"
     }
    ],
-   "artikel": 42
+   "artikel": 43
   },
   {
    "kode": "STK-VM7JT5",
@@ -1522,7 +1575,7 @@
    ],
    "tipe": "Hardcase",
    "ukuran": "Standard Jumbo",
-   "artikel": 43
+   "artikel": 44
   },
   {
    "kode": "STK-752B52",
@@ -1577,7 +1630,7 @@
      "kecil": "foto/stok/e7844f12235295e49a13-k.webp"
     }
    ],
-   "artikel": 44
+   "artikel": 45
   },
   {
    "kode": "STK-QFV3U3",
@@ -1629,7 +1682,7 @@
     }
    ],
    "tingkat": "Mint",
-   "artikel": 45
+   "artikel": 46
   }
  ],
  "sampul": {
